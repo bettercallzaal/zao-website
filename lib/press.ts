@@ -33,7 +33,7 @@ export const STORY: { step: string; title: string; body: string; href: string; p
   {
     step: '04',
     title: 'ZAOstock, Ellsworth, Maine',
-    body: '3 October 2026, the artist-run festival at the Franklin Street Parklet, streamed all day.',
+    body: 'Held 3 October 2026: the artist-run festival at the Franklin Street Parklet, streamed all day.',
     href: 'https://zaostock.com',
     proof: 'zaostock.com',
   },
