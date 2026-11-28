@@ -64,6 +64,15 @@ export default function Leaderboard() {
             to see where things stand - and to start earning - is to show up to a session and
             follow along in the community.
           </p>
+          <p style={{ color: 'var(--zao-cream-dim)' }}>
+            The fractal has its own site, with how the weekly meeting works, the whitepaper and
+            the research behind Respect.
+          </p>
+          <div>
+            <Button href="https://fractal.thezao.com" variant="secondary" external>
+              Read how the fractal works
+            </Button>
+          </div>
         </div>
       </Section>
 
