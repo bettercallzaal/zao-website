@@ -22,7 +22,7 @@ export function Nav() {
             The ZAO
           </span>
         </Link>
-        <div className="hidden gap-8 sm:flex">
+        <div className="hidden gap-6 xl:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}

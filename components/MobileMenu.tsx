@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { NAV_LINKS } from '@/lib/constants'
 
-// The phone menu. Below 640px the Nav's link row is hidden (`hidden sm:flex`),
+// The phone and tablet menu. Below 1280px the Nav's link row is hidden (`hidden xl:flex`;
+// 12 links do not fit the 72rem container at smaller widths, ORD-952),
 // and before this a phone visitor saw only the logo (IMan review, iman-desk #106).
 // Same links and same colours as the desktop row, stacked in a panel under the nav.
 export function MobileMenu() {
@@ -26,7 +27,7 @@ export function MobileMenu() {
   }, [open])
 
   return (
-    <div className="sm:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}
