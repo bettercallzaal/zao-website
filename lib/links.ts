@@ -45,6 +45,12 @@ export const LINK_GROUPS: LinkGroup[] = [
       { name: 'ZABAL Gamez', blurb: 'The build-a-thon program - artists and builders shipping together.', href: 'https://zabalgamez.com' },
       { name: 'FISHBOWLZ', blurb: 'Open conversations, in public, on the record.', href: 'https://www.fishbowlz.com' },
       { name: 'Zlank', blurb: 'A no-code builder for Farcaster Snaps, built in the ZAO ecosystem - make and share interactive Snaps in the feed.', href: 'https://zlank.vercel.app' },
+      // Added 2026-11-28 (ORD-952): live projects already on the home doors (lib/frontdoor.ts),
+      // blurbs copied from there word for word. Each returned HTTP 200 that day.
+      { name: 'Zuke', blurb: 'Live audio rooms for the community.', href: 'https://zuke.thezao.com' },
+      { name: 'ZAOlingo', blurb: 'Learn to build with Claude Code, a few minutes a day.', href: 'https://zaolingo.vercel.app' },
+      { name: 'channelz', blurb: 'A Farcaster client with your channels your way.', href: 'https://channelz-lilac.vercel.app' },
+      { name: 'ZAO Video Editor', blurb: 'Fast clips, in the browser.', href: 'https://zao-video-editor.vercel.app' },
     ],
   },
   {
