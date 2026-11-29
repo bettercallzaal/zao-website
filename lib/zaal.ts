@@ -13,7 +13,7 @@ export const PROFILE = {
     { value: '80+', label: 'open-source repos' },
     { value: 'FarHack 2026', label: 'Snap winner' },
     { value: '2', label: 'festivals produced' },
-    { value: '100+', label: 'fractal governance weeks' },
+    { value: '120+', label: 'weekly sessions since 2024' },
   ],
   socials: [
     { label: 'Farcaster', href: 'https://farcaster.xyz/bettercallzaal' },

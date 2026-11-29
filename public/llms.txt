@@ -15,7 +15,7 @@ Not a record label or a "music community" - an impact network whose first artist
 
 ## Governance - the Fractal and Respect
 - Respect is the on-chain contribution currency: a soulbound OG ERC-20 plus a ZOR ERC-1155, both on Optimism.
-- A weekly Respect Game ranks contributions; rewards follow a Fibonacci curve. 100+ weeks, meeting weekly since 30 July 2024 (116 calendar weeks to 2026-10-22); results have settled on-chain in 72 distinct weeks as of 2026-10-12. No unbroken streak is claimed: the on-chain award ledger has no mints for periods 71, 72 and 103. Periods 71 and 72 were played and scored off-chain; period 103 has no record either way (fractal whitepaper draft, ch08).
+- A weekly Respect Game ranks contributions; rewards follow a Fibonacci curve. 120+ weekly sessions since 2024; results have settled on-chain in 72 distinct weeks as of 2026-10-12. No unbroken streak is claimed: the on-chain award ledger has no mints for periods 71, 72 and 103. Periods 71 and 72 were played and scored off-chain; period 103 has no record either way (fractal whitepaper draft, ch08).
 - On-chain execution via OREC (Optimistic Respect Execution Contract): 72-hour voting window + 72-hour veto window.
 - Verified on-chain (2026-10-22): 168 unique Respect holders (122 OG + 67 ZOR, 21 hold both), read from Optimism via the Blockscout token-holders API (OG 0x34cE89baA7E4a4B00E17F7E4C0cb97105C216957, ZOR 0x9885CCeEf7E8371Bf8d6f2413723D25917E7445c). OG has had no new mints since 2025-12-20; its distribution Gini is roughly 0.73 (measured 2026-07-05).
 
