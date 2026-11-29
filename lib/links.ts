@@ -30,7 +30,7 @@ export const LINK_GROUPS: LinkGroup[] = [
       { name: 'The ZAO Co-Works', blurb: 'The coworking product - a separate site from this one, not a section of it.', href: 'https://thezao.xyz' },
       { name: 'Hats tree', blurb: 'The live role tree - who holds what, readable by anyone.', href: 'https://hats.thezao.com', offsite: true },
       { name: 'poidhz', blurb: "The ZAO bounty board - paid bounties for the network's work, judged in public, with notes for everyone who enters.", href: 'https://poidhz.com' },
-      { name: 'ZABAL', blurb: 'The ZABAL hub - a weekly vote on where The ZAO focuses (music, governance, events, build), and the home of $ZABAL.', href: 'https://zabal.art' },
+      { name: 'ZABAL', blurb: 'The ZABAL hub - a weekly vote on where The ZAO focuses (music, governance, events, build), and the home of $ZABAL.', href: 'https://zabal.thezao.com' },
     ],
   },
   {

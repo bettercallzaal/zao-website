@@ -45,6 +45,9 @@ export function Footer() {
           </a>{' '}
           is at thezao.xyz.
         </p>
+        <p className="mt-3 text-sm" style={{ color: 'var(--zao-cream-dim)' }}>
+          Context boxes (AI-readable ZAO context): <a href="https://context.thezao.com" className="underline underline-offset-4 transition-opacity hover:opacity-70" style={{ color: 'var(--zao-cream)' }}>context.thezao.com</a>
+        </p>
       </Container>
     </footer>
   )
