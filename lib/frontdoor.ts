@@ -5,7 +5,7 @@
 // Names are canon (the brand glossary). Every href was fetched on 2026-10-28 and answered 200.
 // Left off on purpose: Sparkz (its ICM box says it is paused until Zaal reopens it).
 // The five Build cards ZABAL Gamez, ZAO OS, ZAOlingo, channelz and ZAO Video Editor moved to
-// zabal.art on 2026-11-29 (ORD-983); the one Build card left here points there.
+// zabal.thezao.com on 2026-11-29 (ORD-983, ORD-989); the one Build card left here points there.
 //
 // A signal that cannot be read is simply absent, never a guess: the door still opens.
 
@@ -32,7 +32,7 @@ export const DOORS: Door[] = [
   { name: 'FISHBOWLZ', what: 'Persistent audio rooms.', href: 'https://fishbowlz.com', domain: 'fishbowlz.com', group: 'Gather' },
   { name: 'The ZAO Co-Works', what: 'The coworking side of The ZAO.', href: 'https://thezao.xyz', domain: 'thezao.xyz', group: 'Gather' },
   { name: 'zlank', what: 'Build Farcaster Snaps with no code.', href: 'https://zlank.vercel.app', domain: 'zlank.vercel.app', group: 'Build' },
-  { name: 'ZABAL', what: "Zaal's testing place for everything ZABAL.", href: 'https://zabal.art', domain: 'zabal.art', group: 'Build' },
+  { name: 'ZABAL', what: "Zaal's testing place for everything ZABAL.", href: 'https://zabal.thezao.com', domain: 'zabal.thezao.com', group: 'Build' },
   { name: 'The ZAO Newsletter', what: 'The daily build log, on Paragraph.', href: 'https://paragraph.com/@thezao', domain: 'paragraph.com/@thezao', group: 'Read', pulse: 'newsletter' },
   { name: 'BetterCallZaal', what: 'Zaal Panthaki, the founder, building in public.', href: 'https://bettercallzaal.com', domain: 'bettercallzaal.com', group: 'Read' },
 ]
