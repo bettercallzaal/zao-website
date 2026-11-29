@@ -4,6 +4,8 @@
 //
 // Names are canon (the brand glossary). Every href was fetched on 2026-10-28 and answered 200.
 // Left off on purpose: Sparkz (its ICM box says it is paused until Zaal reopens it).
+// The five Build cards ZABAL Gamez, ZAO OS, ZAOlingo, channelz and ZAO Video Editor moved to
+// zabal.art on 2026-11-29 (ORD-983); the one Build card left here points there.
 //
 // A signal that cannot be read is simply absent, never a guess: the door still opens.
 
@@ -29,12 +31,8 @@ export const DOORS: Door[] = [
   { name: 'Zuke', what: 'Live audio rooms for the community.', href: 'https://zuke.thezao.com', domain: 'zuke.thezao.com', group: 'Gather' },
   { name: 'FISHBOWLZ', what: 'Persistent audio rooms.', href: 'https://fishbowlz.com', domain: 'fishbowlz.com', group: 'Gather' },
   { name: 'The ZAO Co-Works', what: 'The coworking side of The ZAO.', href: 'https://thezao.xyz', domain: 'thezao.xyz', group: 'Gather' },
-  { name: 'ZABAL Gamez', what: 'A free 3-month build-a-thon with a ZAO mentor.', href: 'https://zabalgamez.com', domain: 'zabalgamez.com', group: 'Build' },
-  { name: 'ZAO OS', what: 'The lab where new ZAO things are built first.', href: 'https://zaoos.com', domain: 'zaoos.com', group: 'Build' },
-  { name: 'ZAOlingo', what: 'Learn to build with Claude Code, a few minutes a day.', href: 'https://zaolingo.vercel.app', domain: 'zaolingo.vercel.app', group: 'Build' },
   { name: 'zlank', what: 'Build Farcaster Snaps with no code.', href: 'https://zlank.vercel.app', domain: 'zlank.vercel.app', group: 'Build' },
-  { name: 'channelz', what: 'A Farcaster client with your channels your way.', href: 'https://channelz-lilac.vercel.app', domain: 'channelz-lilac.vercel.app', group: 'Build' },
-  { name: 'ZAO Video Editor', what: 'Fast clips, in the browser.', href: 'https://zao-video-editor.vercel.app', domain: 'zao-video-editor.vercel.app', group: 'Build' },
+  { name: 'ZABAL', what: "Zaal's testing place for everything ZABAL.", href: 'https://zabal.art', domain: 'zabal.art', group: 'Build' },
   { name: 'The ZAO Newsletter', what: 'The daily build log, on Paragraph.', href: 'https://paragraph.com/@thezao', domain: 'paragraph.com/@thezao', group: 'Read', pulse: 'newsletter' },
   { name: 'BetterCallZaal', what: 'Zaal Panthaki, the founder, building in public.', href: 'https://bettercallzaal.com', domain: 'bettercallzaal.com', group: 'Read' },
 ]
