@@ -29,7 +29,7 @@ export const DOORS: Door[] = [
   { name: 'ZAOstock', what: 'A free music festival in Ellsworth, Maine.', href: 'https://zaostock.com', domain: 'zaostock.com', group: 'Music' },
   { name: 'The Fractal', what: 'Weekly rooms where members rank each other’s work and earn Respect.', href: 'https://luma.com/zao', domain: 'luma.com/zao', group: 'Gather', pulse: 'fractal' },
   { name: 'Zuke', what: 'Live audio rooms for the community.', href: 'https://zuke.thezao.com', domain: 'zuke.thezao.com', group: 'Gather' },
-  { name: 'FISHBOWLZ', what: 'Persistent audio rooms.', href: 'https://fishbowlz.com', domain: 'fishbowlz.com', group: 'Gather' },
+  { name: 'FISHBOWLZ', what: 'Ended May 4, 2026.', href: 'https://fishbowlz.com', domain: 'fishbowlz.com', group: 'Gather' },
   { name: 'The ZAO Co-Works', what: 'The coworking side of The ZAO.', href: 'https://thezao.xyz', domain: 'thezao.xyz', group: 'Gather' },
   { name: 'zlank', what: 'Build Farcaster Snaps with no code.', href: 'https://zlank.vercel.app', domain: 'zlank.vercel.app', group: 'Build' },
   { name: 'ZABAL', what: "Zaal's testing place for everything ZABAL.", href: 'https://zabal.thezao.com', domain: 'zabal.thezao.com', group: 'Build' },

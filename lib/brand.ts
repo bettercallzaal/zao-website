@@ -46,7 +46,7 @@ export const GLOSSARY: { correct: string; wrong: string; note: string }[] = [
   { correct: 'ZOE', wrong: 'Zoe, zoe', note: 'All caps. The ecosystem orchestrator.' },
   { correct: 'ZOLs', wrong: 'Zols, ZOL', note: 'ZAO contribution credits.' },
   { correct: 'ZOUNZ', wrong: 'Zounz, zounz', note: 'All caps.' },
-  { correct: 'FISHBOWLZ', wrong: 'Fishbowlz, FishBowlz', note: 'All caps. Paused.' },
+  { correct: 'FISHBOWLZ', wrong: 'Fishbowlz, FishBowlz', note: 'All caps. Ended May 4, 2026.' },
   { correct: 'Huöttöja', wrong: 'Waha, Huottoja', note: "Community's own spelling, with umlauts." },
   { correct: 'JANGOUU FOREVER', wrong: 'Jango, Jangouu', note: 'Artist. Pronounced "Jango Double U".' },
   { correct: 'Joseph Goats', wrong: 'Jose Goats', note: 'Artist name. Jose is the person; both are correct in their place.' },

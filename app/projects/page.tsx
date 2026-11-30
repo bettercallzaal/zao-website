@@ -12,7 +12,7 @@ import { LINK_GROUPS } from '@/lib/links'
 export const metadata: Metadata = {
   title: 'Projects - The ZAO',
   description:
-    'What The ZAO builds: WaveWarZ, COC Concertz, ZAOstock, ZAO OS, ZABAL Gamez, FISHBOWLZ and more. Projects that started in the community and graduated to their own home.',
+    'What The ZAO builds: WaveWarZ, COC Concertz, ZAOstock, ZAO OS, ZABAL Gamez, FISHBOWLZ (ended May 4, 2026) and more. Projects that started in the community and graduated to their own home.',
   alternates: { canonical: '/projects' },
   openGraph: {
     title: 'Projects - The ZAO',
