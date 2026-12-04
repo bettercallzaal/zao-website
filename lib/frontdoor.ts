@@ -3,7 +3,8 @@
 // in so u can click and just go to their websites".
 //
 // Names are canon (the brand glossary). Every href was fetched on 2026-10-28 and answered 200.
-// Left off on purpose: Sparkz (its ICM box says it is paused until Zaal reopens it).
+// Sparkz is back on: its ICM box says it is live at trysparkz.com (reopened November 2026),
+// and Zaal asked on 2026-12-04 to list it as live (trysparkz.com answered 200 that day).
 // The five Build cards ZABAL Gamez, ZAO OS, ZAOlingo, channelz and ZAO Video Editor moved to
 // zabal.thezao.com on 2026-11-29 (ORD-983, ORD-989); the one Build card left here points there.
 //
@@ -33,6 +34,7 @@ export const DOORS: Door[] = [
   { name: 'The ZAO Co-Works', what: 'The coworking side of The ZAO.', href: 'https://thezao.xyz', domain: 'thezao.xyz', group: 'Gather' },
   { name: 'zlank', what: 'Build Farcaster Snaps with no code.', href: 'https://zlank.vercel.app', domain: 'zlank.vercel.app', group: 'Build' },
   { name: 'ZABAL', what: "Zaal's testing place for everything ZABAL.", href: 'https://zabal.thezao.com', domain: 'zabal.thezao.com', group: 'Build' },
+  { name: 'Sparkz', what: 'Start with a Hearth, not a token: build community first, launch a token only later, if ever.', href: 'https://trysparkz.com', domain: 'trysparkz.com', group: 'Build' },
   { name: 'The ZAO Newsletter', what: 'The daily build log, on Paragraph.', href: 'https://paragraph.com/@thezao', domain: 'paragraph.com/@thezao', group: 'Read', pulse: 'newsletter' },
   { name: 'BetterCallZaal', what: 'Zaal Panthaki, the founder, building in public.', href: 'https://bettercallzaal.com', domain: 'bettercallzaal.com', group: 'Read' },
 ]

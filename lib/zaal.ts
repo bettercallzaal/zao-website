@@ -64,7 +64,7 @@ export const TIERS = [
 
 // Featured open-source work (curated from the GitHub audit).
 export const FEATURED_REPOS = [
-  { name: 'Sparkz', blurb: 'Farcaster-native identity and backing layer on Base - start with a spark, not a token.', href: 'https://github.com/bettercallzaal/sparkz', tag: 'Farcaster' },
+  { name: 'Sparkz', blurb: 'Start with a Hearth, not a token: build community first, launch a token only later, if ever. Live at trysparkz.com.', href: 'https://trysparkz.com', tag: 'Farcaster' },
   { name: 'Hermes Orchestrator', blurb: 'MIT-licensed supervisor framework for spawning and managing AI agents that build agents.', href: 'https://github.com/bettercallzaal/hermes-orchestrator', tag: 'AI agents' },
   { name: 'Zlank', blurb: 'No-code Farcaster Snap builder - stack blocks, hit deploy, share to feed.', href: 'https://github.com/bettercallzaal/zlank', tag: 'Farcaster' },
   { name: 'ZOL', blurb: 'Farcaster music scout bot that discovers and vets music in real time.', href: 'https://github.com/bettercallzaal/zol', tag: 'AI agents' },
