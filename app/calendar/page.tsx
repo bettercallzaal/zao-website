@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
 }
 
-const LUMA_CALENDAR = 'https://lu.ma/zao'
+const LUMA_CALENDAR = 'https://luma.com/zao'
 const LUMA_EMBED = 'https://lu.ma/embed/calendar/cal-jPH4al7AMlXzdNN/events'
 
 export default function Calendar() {
