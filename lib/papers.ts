@@ -1,7 +1,7 @@
 // The ZAO's papers. The whitepaper is canonical; it is rendered in full on the
 // fractal site, and this hub is its native home on thezao.com.
 
-const WP = 'https://zaofractal.vercel.app/whitepaper'
+const WP = 'https://fractal.thezao.com/whitepaper'
 
 export const WHITEPAPER = {
   title: 'The ZAO Fractal Whitepaper',
