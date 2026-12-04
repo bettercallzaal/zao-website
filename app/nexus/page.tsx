@@ -60,7 +60,7 @@ export default function Nexus() {
             <p className="text-sm" style={{ color: 'var(--zao-cream-dim)' }}>
               Looking for the original links hub?{' '}
               <a
-                href="https://zaonexus.vercel.app"
+                href="https://nexus.thezao.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline underline-offset-4 transition-opacity hover:opacity-70"
