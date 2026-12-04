@@ -3,6 +3,7 @@ import { Nav } from '@/components/Nav'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
 import { Footer } from '@/components/Footer'
+import { NextFractal } from '@/components/NextFractal'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/calendar' },
@@ -43,6 +44,9 @@ export default function Calendar() {
               Shows, sessions, and events across the community. Subscribe on Luma so the next
               one lands in your calendar.
             </p>
+            <div className="max-w-md">
+              <NextFractal />
+            </div>
           </div>
         </Container>
       </section>

@@ -5,6 +5,7 @@ import { Section } from '@/components/Section'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
 import { Footer } from '@/components/Footer'
+import { NextFractal } from '@/components/NextFractal'
 
 // The ZAO Fractal: the weekly Respect Game, as a page on thezao.com.
 // Facts come from ZAODEVZ/ZAOfractal (CLAUDE.md, dao/src/lib/constants.ts).
@@ -66,6 +67,9 @@ export default function Fractal() {
               share what they worked on, and rank each other. Those rankings mint Respect on
               Optimism, and Respect is the vote in how The ZAO is run.
             </p>
+            <div className="max-w-md">
+              <NextFractal />
+            </div>
             <div className="flex flex-col gap-4 sm:flex-row">
               <Button href="https://discord.thezao.com" variant="primary" external>
                 Join on Discord
