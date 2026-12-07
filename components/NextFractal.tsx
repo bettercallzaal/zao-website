@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { nextFractal } from '@/lib/nextFractal'
+import { fractalNumber, nextFractal } from '@/lib/nextFractal'
 
 // The next Fractal's date and time, worked out in the visitor's browser so it is never
 // stale. Before the browser runs it shows the standing rule (every Monday, 6pm ET).
@@ -42,7 +42,7 @@ export function NextFractal() {
   return (
     <div className="rounded-xl px-5 py-4" style={box}>
       <p className="text-sm uppercase tracking-[0.14em]" style={{ color: 'var(--zao-cream)' }}>
-        {live ? 'Live now' : 'Next Fractal'}
+        {live ? 'Live now' : 'Next Fractal'} · meeting {fractalNumber(start)}
       </p>
       <p className="mt-1 text-xl font-semibold">
         {live ? 'The Fractal is running now. Join on Discord.' : `${eastern}, 6pm Eastern`}
