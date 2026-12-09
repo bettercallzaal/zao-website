@@ -75,6 +75,7 @@ export const NEXUS: { group: string; id: string; projects: NexusProject[] }[] = 
     group: 'Build & tools',
     id: 'build',
     projects: [
+      { name: 'Sparkz', blurb: 'Sparkz is where The ZAO builds in public: every project has a home, and everyone who helps, person or agent, gets seen and credited.', href: 'https://trysparkz.com', external: true },
       { name: 'ZAO OS', blurb: 'The lab where ecosystem projects are built before they graduate.', href: 'https://zaoos.com', external: true },
       { name: 'ZABAL Gamez', blurb: 'The build-a-thon program for artists and builders.', href: 'https://zabalgamez.com', external: true },
       { name: 'Open source', blurb: 'Everything is built in the open. Browse the code.', href: 'https://github.com/bettercallzaal', external: true },
