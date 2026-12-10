@@ -128,8 +128,11 @@ export default function Fractal() {
             <a href="https://fractal.thezao.com" className="underline" style={{ color: 'var(--zao-cream)' }}>
               fractal.thezao.com
             </a>
-            : the whitepaper, the research behind fractal democracy, and every onchain run of the
-            game. Standings are on the{' '}
+            : the whitepaper, the research behind fractal democracy, and{' '}
+            <a href="https://fractal.thezao.com/runs" className="underline" style={{ color: 'var(--zao-cream)' }}>
+              every onchain run of the game
+            </a>
+            . Standings are on the{' '}
             <Link href="/zao-leaderboard" className="underline" style={{ color: 'var(--zao-cream)' }}>
               leaderboard
             </Link>

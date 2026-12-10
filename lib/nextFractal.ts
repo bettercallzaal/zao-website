@@ -38,3 +38,14 @@ export function nextFractal(now: Date = new Date()): { start: Date; live: boolea
   if (now.getTime() >= start.getTime() + SESSION_MINUTES * 60_000) start = sixPmOn(y, m, d + daysToMonday + 7)
   return { start, live: now.getTime() >= start.getTime() }
 }
+
+// Meeting numbers, the same anchor fractal.thezao.com uses (site/src/lib/week.ts in
+// ZAODEVZ/ZAOfractal): meeting 122 started Monday 2 Nov 2026, 6pm Eastern.
+const ANCHOR_NUMBER = 122
+const ANCHOR_MS = Date.UTC(2026, 10, 2, 23, 0)
+const WEEK_MS = 7 * 24 * 3_600_000
+
+/** The meeting number of the Fractal that starts at `start`. Rounding absorbs the DST hour. */
+export function fractalNumber(start: Date): number {
+  return ANCHOR_NUMBER + Math.round((start.getTime() - ANCHOR_MS) / WEEK_MS)
+}
