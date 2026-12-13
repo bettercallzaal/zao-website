@@ -42,6 +42,7 @@ export const LINK_GROUPS: LinkGroup[] = [
       { name: 'COC Concertz', blurb: 'The recurring metaverse concert series.', href: 'https://cocconcertz.com' },
       { name: 'ZAOstock', blurb: 'The ZAO festival - a real place bridged to an onchain community.', href: 'https://zaostock.com' },
       { name: 'ZAO OS', blurb: 'The lab where ecosystem projects get built before they graduate.', href: 'https://zaoos.com' },
+      { name: 'Sparkz', blurb: 'Sparkz is where The ZAO builds in public: every project has a home, and everyone who helps, person or agent, gets seen and credited.', href: 'https://trysparkz.com' },
       { name: 'ZABAL Gamez', blurb: 'The build-a-thon program - artists and builders shipping together.', href: 'https://zabalgamez.com' },
       { name: 'FISHBOWLZ', blurb: 'Ended May 4, 2026. Open conversations, in public, on the record.', href: 'https://www.fishbowlz.com' },
       { name: 'Zlank', blurb: 'A no-code builder for Farcaster Snaps, built in the ZAO ecosystem - make and share interactive Snaps in the feed.', href: 'https://zlank.vercel.app' },
