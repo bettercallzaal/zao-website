@@ -6,6 +6,7 @@ import { Button } from '@/components/Button'
 import { Footer } from '@/components/Footer'
 import { CommunityDirectory } from '@/components/CommunityDirectory'
 import { WEBFLOW_MEMBERS } from '@/lib/webflowMembers'
+import { publicOrigins } from '@/lib/communityDetail'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/community' },
@@ -51,10 +52,13 @@ export default function Community() {
       <Section heading="The artists &amp; builders">
         <p className="section-sub -mt-4 mb-8" style={{ color: 'var(--zao-cream-dim)' }}>
           {WEBFLOW_MEMBERS.length} members of The ZAO, in their own words. The community is
-          bigger than any one list. Order it by who is most active, or filter by role and by
-          where people came in.
+          bigger than any one list. Members holding OG Respect or ZOR can sign in to order it by
+          who is most active and filter by role and activity.
         </p>
-        <CommunityDirectory members={WEBFLOW_MEMBERS} />
+        <CommunityDirectory
+          members={WEBFLOW_MEMBERS}
+          origins={publicOrigins(WEBFLOW_MEMBERS.map((m) => m.slug))}
+        />
       </Section>
 
       <Section heading="How it works">
