@@ -242,6 +242,34 @@ async function checkPublicApi() {
   notes.push(`public api: ${ok}/${API_ROUTES.length} answer 200 with fresh, parseable JSON`)
 }
 
+// ---------------------------------------------------------------- check 5
+// The /community activity detail is token gated (iman-desk #195; Zaal, 13 Dec 2026:
+// "the fractal tokens unlock the thezao.com community page detail"). Only
+// /api/gate may serve it, so no public /community page may carry it: no activity
+// line ("N WaveWarZ battles, last ...", "Played <show>") and none of the detail
+// fields in the page's data payload.
+const GATED_PATTERNS = [
+  [/\d+ WaveWarZ battles?, last /, 'an activity line (battle count and last battle)'],
+  [/\bPlayed (ZAOstock|CoC|COC)/, 'an activity line (shows played)'],
+  [/\\?"(battles90|battles365|lastBattle)\\?"/, 'an activity field in the page data'],
+]
+async function checkGatedDetail(routes) {
+  const pages = routes.filter((p) => p === '/community' || p.startsWith('/community/'))
+  let ok = 0
+  for (const path of pages) {
+    const { status, html } = await body(path)
+    if (status !== 200) continue
+    const hit = GATED_PATTERNS.find(([re]) => re.test(html))
+    if (hit) {
+      fail('gate', `${path} shows ${hit[1]} publicly; that detail is for OG Respect or ZOR holders only`)
+      continue
+    }
+    ok++
+  }
+  if (pages.length === 0) fail('gate', 'no /community pages in the sitemap to check')
+  notes.push(`token gate: ${ok}/${pages.length} /community pages carry no gated activity detail`)
+}
+
 // ---------------------------------------------------------------- run
 const { status: smStatus, html: smXml } = await body('/sitemap.xml')
 if (smStatus !== 200) {
@@ -257,6 +285,7 @@ await checkOgImages(routes)
 await checkSitemapCoverage(routes)
 await checkWebflowParity()
 await checkPublicApi()
+await checkGatedDetail(routes)
 
 for (const n of notes) console.log(`  ${n}`)
 console.log('')
