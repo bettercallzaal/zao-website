@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "check:site": "node scripts/check-site.mjs",
     "check:cutover": "bash scripts/check-cutover.sh",
-    "test": "node --experimental-strip-types --test lib/gateCore.test.mjs"
+    "test": "node --experimental-strip-types --test lib/gateCore.test.mjs lib/gateRoute.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",

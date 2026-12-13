@@ -42,3 +42,52 @@ export function toHexUtf8(text: string): `0x${string}` {
   for (const b of new TextEncoder().encode(text)) out += b.toString(16).padStart(2, '0')
   return out as `0x${string}`
 }
+
+const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/
+const HEX_RE = /^0x[0-9a-fA-F]+$/
+
+/** Everything the gate needs from the outside world, injected so the route can be tested without a chain. */
+export type GateDeps = {
+  now: () => number
+  ttlMinutes: number
+  ogMin: bigint
+  zorMin: bigint
+  verify: (args: { address: `0x${string}`; message: string; signature: `0x${string}` }) => Promise<boolean>
+  readOg: (address: `0x${string}`) => Promise<bigint>
+  readZor: (address: `0x${string}`) => Promise<bigint>
+  detail: () => unknown
+}
+
+export type GateResult = { status: number; body: Record<string, unknown> }
+
+async function settle(p: () => Promise<bigint>): Promise<BalanceRead> {
+  try {
+    return { ok: true, value: await p() }
+  } catch {
+    return { ok: false }
+  }
+}
+
+/** POST /api/gate, as a pure function of the request body and its dependencies. */
+export async function handleGate(body: unknown, deps: GateDeps): Promise<GateResult> {
+  const { address, issuedAt, signature } = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>
+  if (typeof address !== 'string' || !ADDRESS_RE.test(address)) return { status: 400, body: { error: 'bad-address' } }
+  if (typeof signature !== 'string' || !HEX_RE.test(signature)) return { status: 400, body: { error: 'bad-signature' } }
+  if (typeof issuedAt !== 'string' || !isFresh(issuedAt, deps.now(), deps.ttlMinutes)) {
+    return { status: 400, body: { error: 'expired' } }
+  }
+  const addr = address as `0x${string}`
+  let valid = false
+  try {
+    valid = await deps.verify({ address: addr, message: buildSignInMessage(addr, issuedAt), signature: signature as `0x${string}` })
+  } catch {
+    valid = false
+  }
+  if (!valid) return { status: 401, body: { error: 'signature-mismatch' } }
+
+  const [og, zor] = await Promise.all([settle(() => deps.readOg(addr)), settle(() => deps.readZor(addr))])
+  const decision = decide(og, zor, deps.ogMin, deps.zorMin)
+  if (decision === 'unknown') return { status: 503, body: { error: 'chain-read-failed' } }
+  if (decision === 'not-holder') return { status: 200, body: { holder: false } }
+  return { status: 200, body: { holder: true, detail: deps.detail() } }
+}
