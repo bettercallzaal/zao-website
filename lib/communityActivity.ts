@@ -42,9 +42,9 @@ export type MemberActivity = {
 export const ORIGINS: { key: Origin; title: string }[] = [
   { key: 'wavewarz', title: 'WaveWarZ' },
   { key: 'festivals', title: 'ZAO Festivals' },
-  { key: 'coc', title: 'CoC ConcertZ' },
+  { key: 'coc', title: 'COC Concertz' },
   { key: 'fractal', title: 'The Fractal' },
-  { key: 'friends', title: 'Friends of the ZAO' },
+  { key: 'friends', title: 'Friends of The ZAO' },
 ]
 
 export const ACTIVITY_GROUPS: { key: ActivityGroup; title: string; sub: string }[] = [
@@ -92,8 +92,8 @@ export const WAVEWARZ_HANDLES: Record<string, string> = {
 const ZAOSTOCK: Show = { name: 'ZAOstock 2026', date: '2026-10-03' }
 // CoC ConcertZ 4 ran in spring 2026 (the show notes announce a 19 March follow-up
 // and mention Earth Day); the day is not in the repo, so the month stands in.
-const COC4: Show = { name: 'CoC ConcertZ 4', date: '2026-03-01' }
-const COC7: Show = { name: 'CoC ConcertZ 7', date: '2026-07-18' }
+const COC4: Show = { name: 'COC Concertz 4', date: '2026-03-01' }
+const COC7: Show = { name: 'COC Concertz 7', date: '2026-07-18' }
 
 const SHOWS: Record<string, Show[]> = {
   'dcoop': [ZAOSTOCK],

@@ -106,7 +106,7 @@ export default async function Home() {
       </section>
 
       {/* Luma events: reuse the calendar embed already used on /calendar. */}
-      <Section eyebrow="Events" heading="Upcoming in the ZAO">
+      <Section eyebrow="Events" heading="Events in The ZAO">
         <div
           className="overflow-hidden rounded"
           style={{ border: '1px solid var(--zao-border)', backgroundColor: 'var(--zao-panel)' }}

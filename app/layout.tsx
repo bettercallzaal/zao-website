@@ -29,11 +29,11 @@ export const metadata: Metadata = {
     ],
     type: 'website',
   },
+  // Card type only (dd9 #6): with no twitter title, description or image here, X reads each
+  // page's own og: tags, so member and drop pages share their own photo and text instead of
+  // the home page's.
   twitter: {
     card: 'summary_large_image',
-    title: 'The ZAO - a home where artists own their work',
-    description: 'A decentralized impact network. Live-traded music, governance you earn, built in the open.',
-    images: ['https://thezao.com/og-image.png'],
   },
   icons: {
     icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }],
