@@ -139,7 +139,7 @@ export default function ApiDocs() {
                   cache headers.
                 </p>
                 <p>
-                  The API is designed to power the zao.com website and can be consumed by agents,
+                  The API is designed to power thezao.com and can be consumed by agents,
                   partner services, and community dashboards.
                 </p>
               </div>

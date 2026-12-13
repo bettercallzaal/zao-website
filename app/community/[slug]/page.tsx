@@ -12,6 +12,19 @@ import { ORIGINS, activityFor, activityLine } from '@/lib/communityActivity'
 // Only the public carried-over profiles render (drafts redirect, see next.config.ts); everything else 404s.
 export const dynamicParams = false
 
+// dd9 #18: a bio line that is a bare URL or a stub ("management -") is not a description, and
+// search results cut long ones, so fall back to a plain sentence and trim at a word boundary.
+function memberDescription(name: string, bio: string | undefined): string {
+  const fallback = `${name} is part of The ZAO community.`
+  const text = bio?.trim() ?? ''
+  if (text.length < 20 || /^https?:\/\/\S+$/i.test(text) || /^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(text) || /[-:]$/.test(text)) {
+    return fallback
+  }
+  if (text.length <= 160) return text
+  const cut = text.slice(0, 157)
+  return `${cut.slice(0, cut.lastIndexOf(' ') > 100 ? cut.lastIndexOf(' ') : 157).replace(/[\s,;:.-]+$/, '')}...`
+}
+
 export function generateStaticParams() {
   return WEBFLOW_MEMBERS.map((m) => ({ slug: m.slug }))
 }
@@ -24,7 +37,7 @@ export async function generateMetadata({
   const { slug } = await params
   const m = WEBFLOW_MEMBERS.find((x) => x.slug === slug)
   if (!m) return {}
-  const description = m.bio[0] ?? `${m.name} is part of The ZAO community.`
+  const description = memberDescription(m.name, m.bio[0])
   return {
     alternates: { canonical: `/community/${m.slug}` },
     title: `${m.name} - The ZAO`,
