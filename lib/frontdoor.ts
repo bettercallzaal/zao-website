@@ -34,7 +34,7 @@ export const DOORS: Door[] = [
   { name: 'The ZAO Co-Works', what: 'The coworking side of The ZAO.', href: 'https://thezao.xyz', domain: 'thezao.xyz', group: 'Gather' },
   { name: 'zlank', what: 'Build Farcaster Snaps with no code.', href: 'https://zlank.vercel.app', domain: 'zlank.vercel.app', group: 'Build' },
   { name: 'ZABAL', what: "Zaal's testing place for everything ZABAL.", href: 'https://zabal.thezao.com', domain: 'zabal.thezao.com', group: 'Build' },
-  { name: 'Sparkz', what: 'Start with a Hearth, not a token: build community first, launch a token only later, if ever.', href: 'https://trysparkz.com', domain: 'trysparkz.com', group: 'Build' },
+  { name: 'Sparkz', what: 'Sparkz is where The ZAO builds in public: every project has a home, and everyone who helps, person or agent, gets seen and credited.', href: 'https://trysparkz.com', domain: 'trysparkz.com', group: 'Build' },
   { name: 'The ZAO Newsletter', what: 'The daily build log, on Paragraph.', href: 'https://paragraph.com/@thezao', domain: 'paragraph.com/@thezao', group: 'Read', pulse: 'newsletter' },
   { name: 'BetterCallZaal', what: 'Zaal Panthaki, the founder, building in public.', href: 'https://bettercallzaal.com', domain: 'bettercallzaal.com', group: 'Read' },
 ]
