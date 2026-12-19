@@ -57,7 +57,7 @@ export const LINK_GROUPS: LinkGroup[] = [
     heading: 'Collect & support',
     note: 'Every one of these leaves this site. Most go to platforms we do not host; Donate goes to our own ZAOstock site.',
     links: [
-      { name: 'ZAO Cards', blurb: 'Digital collectibles, ZAO-PALOOZA edition.', href: 'https://zao.cards', offsite: true },
+      { name: 'ZAO Cards', blurb: 'The ZAO trading card game.', href: 'https://cards.thezao.com', offsite: true },
       { name: 'Merch', blurb: 'Shirts and the rest.', href: 'https://merch.zaofestivals.com', offsite: true },
       { name: 'Music minting', blurb: 'Community music, minted onchain.', href: 'https://song.zaofestivals.com', offsite: true },
       { name: 'MemeBook', blurb: 'Put it on a shirt.', href: 'https://zao.lol', offsite: true },
