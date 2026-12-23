@@ -44,8 +44,17 @@ export function nextFractal(now: Date = new Date()): { start: Date; live: boolea
 const ANCHOR_NUMBER = 122
 const ANCHOR_MS = Date.UTC(2026, 10, 2, 23, 0)
 const WEEK_MS = 7 * 24 * 3_600_000
+const ROLLOVER_MS = 24 * 3_600_000
 
 /** The meeting number of the Fractal that starts at `start`. Rounding absorbs the DST hour. */
 export function fractalNumber(start: Date): number {
   return ANCHOR_NUMBER + Math.round((start.getTime() - ANCHOR_MS) / WEEK_MS)
+}
+
+/**
+ * The number fractal.thezao.com shows at this instant: the current or upcoming meeting,
+ * rolling over Tuesday 23:00 UTC, not when the session ends. Keep in step with week.ts.
+ */
+export function fractalNumberAt(now: Date): number {
+  return Math.max(1, ANCHOR_NUMBER + Math.ceil((now.getTime() - ANCHOR_MS - ROLLOVER_MS) / WEEK_MS))
 }

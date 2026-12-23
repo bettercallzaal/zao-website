@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { fractalNumber, nextFractal } from '@/lib/nextFractal'
+import { fractalNumber, fractalNumberAt, nextFractal } from '@/lib/nextFractal'
 
 // The next Fractal's date and time, worked out in the visitor's browser so it is never
 // stale. Before the browser runs it shows the standing rule (every Monday, 6pm ET).
@@ -36,16 +36,19 @@ export function NextFractal() {
   }
 
   const { start, live } = nextFractal(now)
+  const number = fractalNumberAt(now)
+  // After Monday's session and until the number rolls over, `number` is the meeting just held.
+  const justHeld = number < fractalNumber(start)
   const eastern = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' }).format(start)
   const local = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(start)
 
   return (
     <div className="rounded-xl px-5 py-4" style={box}>
       <p className="text-sm uppercase tracking-[0.14em]" style={{ color: 'var(--zao-cream)' }}>
-        {live ? 'Live now' : 'Next Fractal'} · meeting {fractalNumber(start)}
+        {live ? 'Live now' : justHeld ? 'Last Fractal' : 'Next Fractal'} · meeting {number}
       </p>
       <p className="mt-1 text-xl font-semibold">
-        {live ? 'The Fractal is running now. Join on Discord.' : `${eastern}, 6pm Eastern`}
+        {live ? 'The Fractal is running now. Join on Discord.' : `${justHeld ? 'Next: ' : ''}${eastern}, 6pm Eastern`}
       </p>
       {!live ? (
         <p className="mt-1 text-sm" style={{ color: 'var(--zao-cream-dim)' }}>
