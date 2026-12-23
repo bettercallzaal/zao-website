@@ -23,8 +23,10 @@
 
 import generated from './communityActivity.generated.json'
 
-export type Origin = 'wavewarz' | 'festivals' | 'coc' | 'fractal' | 'friends'
-export type ActivityGroup = 'now' | 'year' | 'alumni'
+import { ACTIVITY_GROUPS, ORIGINS, type ActivityGroup, type Origin } from './communityLabels'
+
+export { ACTIVITY_GROUPS, ORIGINS }
+export type { ActivityGroup, Origin }
 
 export type Show = { name: string; date: string }
 
@@ -38,20 +40,6 @@ export type MemberActivity = {
   shows: Show[]
   score: number
 }
-
-export const ORIGINS: { key: Origin; title: string }[] = [
-  { key: 'wavewarz', title: 'WaveWarZ' },
-  { key: 'festivals', title: 'ZAO Festivals' },
-  { key: 'coc', title: 'COC Concertz' },
-  { key: 'fractal', title: 'The Fractal' },
-  { key: 'friends', title: 'Friends of The ZAO' },
-]
-
-export const ACTIVITY_GROUPS: { key: ActivityGroup; title: string; sub: string }[] = [
-  { key: 'now', title: 'Active now', sub: 'a battle or a show in the last 90 days' },
-  { key: 'year', title: 'Active this year', sub: 'in the last 365 days' },
-  { key: 'alumni', title: 'Alumni and the wider family', sub: 'no battles or shows counted this year' },
-]
 
 // Community slug -> Audius handle used on WaveWarZ. Add a row when a member
 // battles; the generator picks it up on the next run. Jack Miller and Money
@@ -140,7 +128,7 @@ export function activityFor(slug: string): MemberActivity {
   const origins = new Set<Origin>()
   if (g && g.battles > 0) origins.add('wavewarz')
   if (shows.some((s) => s.name.startsWith('ZAOstock'))) origins.add('festivals')
-  if (shows.some((s) => s.name.startsWith('CoC'))) origins.add('coc')
+  if (shows.some((s) => s.name.startsWith('COC'))) origins.add('coc')
   for (const o of EXTRA_ORIGINS[slug] ?? []) origins.add(o)
   if (origins.size === 0) origins.add('friends')
 

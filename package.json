@@ -10,14 +10,16 @@
     "lint:biome": "biome check .",
     "typecheck": "tsc --noEmit",
     "check:site": "node scripts/check-site.mjs",
-    "check:cutover": "bash scripts/check-cutover.sh"
+    "check:cutover": "bash scripts/check-cutover.sh",
+    "test": "node --experimental-strip-types --test lib/gateCore.test.mjs lib/gateRoute.test.mjs lib/communityActivity.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",
     "@tailwindcss/postcss": "^4.3.3",
     "next": "16.2.11",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "viem": "^2.58.13"
   },
   "devDependencies": {
     "@types/node": "^20.18.13",
