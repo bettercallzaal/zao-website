@@ -30,7 +30,7 @@ export const ONBOARDING: { want: string; blurb: string; steps: Step[] }[] = [
     steps: [
       { text: 'Check the calendar for what is on', href: '/calendar', external: false },
       { text: 'Follow /zao on Farcaster so the next one finds you', href: 'https://farcaster.xyz/~/channel/zao', external: true },
-      { text: 'Show up - COC Concertz in the metaverse, ZAOstock in person', href: '/nexus#music', external: false },
+      { text: 'Show up - COC Concertz in the metaverse, ZAOstock in person (next: Fall 2027)', href: '/nexus#music', external: false },
     ],
   },
   {

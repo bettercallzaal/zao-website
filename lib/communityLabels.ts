@@ -8,9 +8,9 @@ export type ActivityGroup = 'now' | 'year' | 'alumni'
 export const ORIGINS: { key: Origin; title: string }[] = [
   { key: 'wavewarz', title: 'WaveWarZ' },
   { key: 'festivals', title: 'ZAO Festivals' },
-  { key: 'coc', title: 'CoC ConcertZ' },
+  { key: 'coc', title: 'COC Concertz' },
   { key: 'fractal', title: 'The Fractal' },
-  { key: 'friends', title: 'Friends of the ZAO' },
+  { key: 'friends', title: 'Friends of The ZAO' },
 ]
 
 export const ACTIVITY_GROUPS: { key: ActivityGroup; title: string; sub: string }[] = [

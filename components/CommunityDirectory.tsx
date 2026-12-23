@@ -254,7 +254,7 @@ function HolderDirectory({
       ? ORIGINS.map((o) => ({
           key: o.key,
           title: o.key === 'festivals' ? 'ZAO Festivals performers' : o.title,
-          sub: o.key === 'friends' ? 'came in through the ZAO itself' : 'most active first',
+          sub: o.key === 'friends' ? 'came in through The ZAO itself' : 'most active first',
           items: filtered.filter((m) => homeOrigin(m) === o.key).sort(byActivity),
         })).filter((s) => s.items.length > 0)
       : ACTIVITY_GROUPS.map((g) => ({
