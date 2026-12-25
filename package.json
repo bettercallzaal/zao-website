@@ -16,7 +16,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",
     "@tailwindcss/postcss": "^4.3.3",
-    "next": "16.2.11",
+    "next": "16.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "viem": "^2.58.13"
@@ -27,7 +27,7 @@
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.20.0",
-    "eslint-config-next": "16.2.11",
+    "eslint-config-next": "16.4.6",
     "postcss": "^8.4.49",
     "typescript": "^5.7.3"
   }
