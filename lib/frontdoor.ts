@@ -8,6 +8,8 @@
 // The five Build cards ZABAL Gamez, ZAO OS, ZAOlingo, channelz and ZAO Video Editor moved to
 // zabal.thezao.com on 2026-11-29 (ORD-983, ORD-989); the one Build card left here points there.
 //
+// Zocial added 2026-12-26 (IMan). Address from the ZAODEVZ/zocial README, answered 200 that day.
+//
 // A signal that cannot be read is simply absent, never a guess: the door still opens.
 
 import { parseIcs, splitEventsByTime } from '@/lib/api/ics-parser'
@@ -30,6 +32,7 @@ export const DOORS: Door[] = [
   { name: 'ZAOstock', what: 'A free music festival in Ellsworth, Maine. Held October 3, 2026. Next: Fall 2027, place to be announced.', href: 'https://zaostock.com', domain: 'zaostock.com', group: 'Music' },
   { name: 'The Fractal', what: 'Weekly rooms where members rank each other’s work and earn Respect.', href: 'https://luma.com/zao', domain: 'luma.com/zao', group: 'Gather', pulse: 'fractal' },
   { name: 'Zuke', what: 'Live audio rooms for the community.', href: 'https://zuke.thezao.com', domain: 'zuke.thezao.com', group: 'Gather' },
+  { name: 'Zocial', what: 'Short posts written on Base, signed from your own wallet.', href: 'https://zaodevz.github.io/zocial/', domain: 'zaodevz.github.io/zocial', group: 'Gather' },
   { name: 'FISHBOWLZ', what: 'Ended May 4, 2026.', href: 'https://fishbowlz.com', domain: 'fishbowlz.com', group: 'Gather' },
   { name: 'The ZAO Co-Works', what: 'The coworking side of The ZAO.', href: 'https://thezao.xyz', domain: 'thezao.xyz', group: 'Gather' },
   { name: 'zlank', what: 'Build Farcaster Snaps with no code.', href: 'https://zlank.vercel.app', domain: 'zlank.vercel.app', group: 'Build' },
