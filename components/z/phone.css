@@ -20,4 +20,14 @@ main.z.p-home .sl.nx{display:none}
 main.z.p-community .hd .group{height:min(54vw,260px);justify-content:center;padding:0;overflow:visible}
 main.z.p-community .hd .group a{margin:0 -3vw}main.z.p-community .hd .group a:nth-child(n+4){display:none}
 main.z.p-home .top5 strong{font-size:34px}
+/* the big numbers: date sheet, Fractal circle, leaderboard total, About years */
+main.z.z .sheet{width:min(100%,260px)}main.z.z .sheet>b{font-size:72px}
+main.z.p-calendar .sheet{margin-bottom:-18px}
+main.z.z .room .mid b{font-size:42px}
+main.z.z .weeks .sum b{font-size:42px}
+main.z.p-about time{font-size:28px}main.z.p-about ol li:before{top:9px}
+/* footer: the last list runs in two columns under the other two, so nothing hangs alone */
+main.z.z .zf{padding:32px 0 28px}main.z.z .zf .g{padding:0 18px;gap:0 14px}main.z.z .zf .g>div{margin-bottom:14px}
+main.z.z .zf .g>ul:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:0 14px}
+main.z.z .zf li a{line-height:1.3}
 }

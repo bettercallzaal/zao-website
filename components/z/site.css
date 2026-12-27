@@ -14,7 +14,7 @@
 .z .lead{font-size:16px;max-width:34em}.z .hd .lead{margin:18px 0 26px;opacity:.86}
 .z .u{text-decoration:underline;text-underline-offset:4px}.z .u:hover{text-decoration-thickness:2px}
 .z .light{background:var(--paper);color:#16151a}.z .light .b:not(.o){background:#16151a;color:#fff}.z .light .b:not(.o):hover{background:#b3240f}
-.z .end{background:var(--navy);padding:64px 0}.z .end .w{display:flex;justify-content:space-between;align-items:center;gap:30px}.z .end p{color:#c4d0e2;margin-top:10px;max-width:36em}.z .end .bs{flex:none}
+.z .end{background:var(--navy);color:#fff;padding:64px 0}.z .end .w{display:flex;justify-content:space-between;align-items:center;gap:30px}.z .end p{color:#c4d0e2;margin-top:10px;max-width:36em}.z .end .bs{flex:none}
 /* rows that fill with colour, used for long lists */
 .z .rows>li>a{display:grid;grid-template-columns:var(--cols,1fr 1.4fr);gap:20px;align-items:baseline;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);transition:background .2s,padding .3s,color .2s}
 .z .rows>li>a:hover{background:var(--gold);color:#14120a;padding-left:16px}.z .rows b{font-size:18px;font-weight:700;font-stretch:106%;letter-spacing:-.012em;line-height:1.3}.z .rows span{opacity:.75}.z .rows>li>a:hover span{opacity:1}
