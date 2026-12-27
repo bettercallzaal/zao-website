@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer'
 import './site.css'
 import './motion.css'
 import './whole.css'
+import './phone.css'
 
 export const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 

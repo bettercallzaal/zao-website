@@ -93,6 +93,24 @@
   "w": 1280,
   "r": 1.501
  },
+ "/builds/deck-a.webp": {
+  "h": "f855c12b",
+  "w": 522
+ },
+ "/builds/deck-b.webp": {
+  "h": "120e0068",
+  "w": 522
+ },
+ "/builds/fader.webp": {
+  "h": "2386c3e4",
+  "w": 654,
+  "r": 4.844
+ },
+ "/builds/hat.webp": {
+  "h": "040f616f",
+  "w": 820,
+  "r": 1.069
+ },
  "/drops/649692e084fd981c08d16c27_649e76435a5efebc449ada3d_wideawake.png": {
   "h": "f0e5c7e4",
   "w": 512
@@ -264,16 +282,24 @@
   "h": "e72a22b2",
   "w": 192
  },
+ "/logos/dj-zao.webp": {
+  "h": "96d9214f",
+  "w": 192
+ },
  "/logos/fishbowlz.webp": {
   "h": "9bc1b706",
   "w": 192
  },
  "/logos/fractal.webp": {
-  "h": "51c527d4",
+  "h": "4335068d",
   "w": 192
  },
  "/logos/newsletter.webp": {
-  "h": "7e59a25e",
+  "h": "887a759d",
+  "w": 192
+ },
+ "/logos/snapback.webp": {
+  "h": "32926c50",
   "w": 192
  },
  "/logos/sparkz.webp": {
@@ -307,6 +333,10 @@
  "/logos/zocial.webp": {
   "h": "4bf2dc9f",
   "w": 192
+ },
+ "/logos/zoostr.webp": {
+  "h": "b242f661",
+  "w": 256
  },
  "/members/0xquan.jpg": {
   "h": "9fd37af5",

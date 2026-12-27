@@ -44,7 +44,11 @@ export async function Builds({ pulses }: { pulses: Pulses }) {
           </li>
           <li className="m-dj">
             <A href="https://dj.thezao.com">
-              <Pic className="decks" src="/builds/decks.webp" alt="" width={1280} height={640} sizes="(min-width: 901px) 760px, 92vw" />
+              <span className="decks" aria-hidden="true">
+                <Pic src="/builds/deck-a.webp" alt="" width={522} height={522} sizes="(min-width: 901px) 250px, 120px" />
+                <Pic src="/builds/fader.webp" alt="" width={654} height={135} sizes="200px" />
+                <Pic src="/builds/deck-b.webp" alt="" width={522} height={522} sizes="(min-width: 901px) 250px, 120px" />
+              </span>
               <span className="tx"><h3>DJ ZAO</h3><span>The DJ that only plays ZAO artists. Or mix it yourself on two decks.</span></span>
             </A>
           </li>
@@ -52,7 +56,7 @@ export async function Builds({ pulses }: { pulses: Pulses }) {
             <A href="https://trysparkz.com/c/zoostr">
               <Pic className="bolt" src="/logos/zoostr.webp" alt="" width={192} height={192} sizes="150px" />
               <span className="tx">
-                {likes && <strong>{likes.toLocaleString('en-US')} <small>likes given so far</small></strong>}
+                {likes && <strong>{likes.toLocaleString('en-US')} <small>likes so far</small></strong>}
                 <h3>Zoostr</h3>
                 <span>Switch it on once and it likes Farcaster posts that mention The ZAO. Runs on Boostr.</span>
               </span>
@@ -66,7 +70,7 @@ export async function Builds({ pulses }: { pulses: Pulses }) {
           </li>
           <li className="m-spk">
             <A href="https://trysparkz.com">
-              <span className="ring" aria-hidden="true">
+              <span className="orbit" aria-hidden="true">
                 <Pic className="core" src="/home/f-sparkz.webp" alt="" width={420} height={420} sizes="200px" />
                 {ROUND.map((f, i) => (
                   <span key={f} style={{ animationDelay: `${(-24 / ROUND.length) * i}s` }}><Pic src={`/logos/${f}.webp`} alt="" width={192} height={192} sizes="64px" /></span>
