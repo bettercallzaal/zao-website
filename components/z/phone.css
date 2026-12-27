@@ -15,4 +15,9 @@ main.z.z .zn .logo img{width:50px}
 main.z.z .zn .m{order:1;height:40px;min-height:40px;padding:0 15px;border-radius:99px;box-shadow:inset 0 0 0 1px currentColor;font-size:14px;font-weight:650}
 main.z.z .zn .go{order:2;height:40px;min-height:40px;padding:0 15px;font-size:14px}
 main.z.z .zn .all{top:58px}main.z.z .zn .all a{font-size:16px;min-height:46px}
+/* one whole artist at a time, and three whole people on Community: nobody's face is cut by an edge */
+main.z.p-home .sl.nx{display:none}
+main.z.p-community .hd .group{height:min(54vw,260px);justify-content:center;padding:0;overflow:visible}
+main.z.p-community .hd .group a{margin:0 -3vw}main.z.p-community .hd .group a:nth-child(n+4){display:none}
+main.z.p-home .top5 strong{font-size:34px}
 }
