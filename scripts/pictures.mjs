@@ -1,12 +1,12 @@
 // Makes every size of every picture ahead of time, so no visitor waits while the server makes one.
 //   node scripts/pictures.mjs          after adding or changing a picture
-// Reads public/{art,home,members,logos,road,stage,drops}, writes public/pic and lib/pictures.json.
+// Reads public/{art,home,members,logos,builds,road,stage,drops}, writes public/pic and lib/pictures.json.
 // lib/pictures.test.mjs fails when this was not run after a picture changed.
 import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 
-const FOLDERS = ['art', 'home', 'members', 'logos', 'road', 'stage', 'drops']
+const FOLDERS = ['art', 'home', 'members', 'logos', 'builds', 'road', 'stage', 'drops']
 const STEPS = [96, 192, 384, 640]
 // the pictures on a first screen also carry a tiny blurred copy of themselves, shown until they arrive
 const soft = (src) => /^\/art\/c-|^\/home\/(chella|battle)\./.test(src)

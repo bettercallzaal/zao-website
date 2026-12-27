@@ -105,12 +105,6 @@
 .p-home .road .b{margin-top:34px}
 
 /* 8. builds + end */
-.p-home .bld ul{columns:2;column-gap:56px;margin-top:24px}
-.p-home .bld li{break-inside:avoid;border-top:1px solid #ffffff1f}
-.p-home .bld li a{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:13px 0;align-items:baseline}
-.p-home .bld b{font-weight:700;font-size:16px}
-.p-home .bld span{color:var(--dim);font-size:14px;line-height:1.45}
-.p-home .bld li a:hover b{color:var(--gold)}
 .p-home .fin{position:relative;background:linear-gradient(105deg,#e2533c,#c4223a 45%,#4a1470);overflow:hidden}
 .p-home .fin .w{position:relative;min-height:330px;display:grid;align-content:center;justify-items:start;gap:20px}
 .p-home .fin h2{font-size:clamp(30px,3.6vw,46px)}
@@ -142,8 +136,6 @@
 .p-home .road li{padding-bottom:12px}
 .p-home .road ol{border-top:0;border-left:2px solid #ffffff4d;padding-left:20px;margin-left:6px}
 .p-home .road li:before{left:-27px;top:25px}
-.p-home .bld ul{columns:1}
-.p-home .bld li a{grid-template-columns:1fr;gap:2px}
 .p-home .fin{padding-top:44px}
 .p-home .fin .w{display:block;min-height:0}
 .p-home .fin .w>div{margin-top:16px}
@@ -160,7 +152,7 @@
 .p-home .hero{height:max(496px,calc(100svh - 64px));grid-template-rows:1fr auto}
 .p-home .road ol{grid-template-columns:repeat(4,1fr)}
 .p-home .brd .full{margin-top:28px}
-.p-home .bld em{display:block;font-style:normal;font-weight:600;color:#7ef0a8}.p-home .bld .full{margin-top:28px}.p-home .road h3{padding-top:20px;font-size:21px}.p-home .res .u2 span{display:block}
+.p-home .road h3{padding-top:20px;font-size:21px}.p-home .res .u2 span{display:block}
 @media(max-width:900px){.p-home .hero{height:auto;grid-template-rows:56svh auto}.p-home .live .hd{display:block}.p-home .road ol{grid-template-columns:1fr}.p-home .sr>div{display:block;max-height:none;opacity:1}}
 /* the people: two leads, then everyone in even columns, read top to bottom */
 .p-home .lead2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 20px}.p-home .lead2 a{display:flex;gap:16px;align-items:center;background:#fff;border-radius:8px;padding:12px;transition:background .2s}.p-home .lead2 a:hover{background:var(--gold)}.p-home .lead2 img{width:64px;height:64px;object-fit:cover;border-radius:5px}.p-home .lead2 b{display:block;font-size:20px;font-weight:750;font-stretch:108%;letter-spacing:-.015em;line-height:1.25}
@@ -184,12 +176,10 @@
 @media(max-width:900px){.p-home .bar{display:grid;height:auto;gap:6px}.p-home .bar button,.p-home .bar button:first-child,.p-home .bar button:last-child{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:14px;padding:0 16px 0 0;border-radius:6px;height:72px}.p-home .bar img{position:static;width:72px;height:72px}.p-home .bar button:after{display:none}.p-home .bar b{order:3;font-size:26px}.p-home .bar span strong{font-size:16px}.p-home .fight .card{left:16px;right:16px;bottom:12px}.p-home .fight .nm b{font-size:16px}.p-home .art{aspect-ratio:1/1.02}}
 /* the road: a picture for every step */
 .p-home .road ol{gap:18px;border-top:0;margin-top:30px;padding:0}.p-home .road li{padding:22px 0 0;border-top:2px solid #ffffff4d}.p-home .road li a{display:block}.p-home .road .ph{display:block;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#5b1406}.p-home .road .ph>*{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.85,.25,1)}.p-home .road h3{padding-top:16px}
-/* the builds: a tile and a logo each */
-.p-home .bld ul{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.p-home .bld li{border:0}.p-home .bld li a{height:100%;grid-template-columns:60px 1fr;gap:16px;align-items:start;padding:18px;border-radius:10px;background:#151824;transition:background .25s,transform .35s cubic-bezier(.2,.85,.25,1)}.p-home .bld li a:hover{background:#20253a;transform:translateY(-4px)}.p-home .bld b{display:block;color:#fff;font-size:18px;line-height:1.25;margin-bottom:4px}
 /* the invitation: three of our artists */
 .p-home .fin .crew{position:absolute;right:0;bottom:0;display:flex;align-items:flex-end}.p-home .fin .crew img{position:static;height:290px;width:auto;margin:0}.p-home .fin .crew img:nth-child(1){margin-right:-44px}.p-home .fin .crew img:nth-child(2){height:300px;z-index:1}.p-home .fin .crew img:nth-child(3){margin-left:-46px}
-@media(max-width:1100px) and (min-width:901px){.p-home .fin .crew img{height:220px}.p-home .fin .crew img:nth-child(2){height:226px}.p-home .bld ul{grid-template-columns:1fr 1fr}}
-@media(max-width:900px){.p-home .road ol{margin-left:0;border-left:0;gap:34px}.p-home .road li{padding:20px 0 0}.p-home .road li:before{left:0;top:-7px}.p-home .road .ph{aspect-ratio:4/3}.p-home .bld ul{grid-template-columns:1fr;gap:10px}.p-home .fin .w{padding-bottom:0}.p-home .fin .crew{position:static;order:3;align-self:center;margin-top:26px}.p-home .fin .crew img{height:clamp(140px,45vw,240px)}.p-home .fin .crew img:nth-child(2){height:clamp(144px,46.5vw,248px)}.p-home .fin .crew img:nth-child(1){margin-right:-7vw}.p-home .fin .crew img:nth-child(3){margin-left:-7vw}}
+@media(max-width:1100px) and (min-width:901px){.p-home .fin .crew img{height:220px}.p-home .fin .crew img:nth-child(2){height:226px}}
+@media(max-width:900px){.p-home .road ol{margin-left:0;border-left:0;gap:34px}.p-home .road li{padding:20px 0 0}.p-home .road li:before{left:0;top:-7px}.p-home .road .ph{aspect-ratio:4/3}.p-home .fin .w{padding-bottom:0}.p-home .fin .crew{position:static;order:3;align-self:center;margin-top:26px}.p-home .fin .crew img{height:clamp(140px,45vw,240px)}.p-home .fin .crew img:nth-child(2){height:clamp(144px,46.5vw,248px)}.p-home .fin .crew img:nth-child(1){margin-right:-7vw}.p-home .fin .crew img:nth-child(3){margin-left:-7vw}}
 
 /* the board: the top five stand in the wave, and the light goes round them */
 .p-home .brd{overflow:clip;background:linear-gradient(#0a0b10,#0b1440 60%,#0a0b10)}.p-home .stand{position:relative;margin-top:34px}

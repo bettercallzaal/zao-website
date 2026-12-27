@@ -1,0 +1,55 @@
+/* Built by the community: six projects, each in its own colour and with its own moving part, then the rest. */
+.p-home .made{overflow:clip}
+.p-home .big{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:430px 350px 350px;gap:14px;margin-top:30px}
+.p-home .big>li{--on:#fff;--bg:#111;color:var(--on)}
+.p-home .m-sc,.p-home .m-spk{grid-column:span 7}.p-home .m-hat,.p-home .m-wwa{grid-column:span 5}.p-home .m-dj{grid-column:span 8}.p-home .m-zoo{grid-column:span 4}
+.p-home .big a{position:relative;display:block;height:100%;border-radius:18px;overflow:hidden;isolation:isolate;background:var(--bg);transition:transform .35s cubic-bezier(.2,.85,.25,1),box-shadow .35s}
+.p-home .big a:hover{transform:translateY(-6px);box-shadow:0 26px 50px #000a}
+.p-home .big .tx{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;display:block;font-size:16px;line-height:1.45}
+.p-home .big .tx>span{display:block;max-width:32em;color:color-mix(in srgb,var(--on) 84%,transparent)}
+.p-home .big h3{font-size:clamp(26px,2.7vw,36px);font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.05;margin-bottom:7px}
+/* SONGCHAINN: the record on the right, this week's songs beside it */
+.p-home .m-sc{--bg:#020a14}
+.p-home .m-sc .art{position:absolute;z-index:-1;right:-10px;top:0;height:100%;width:auto;aspect-ratio:1;mask:linear-gradient(90deg,transparent,#000 34%);animation:m-pulse 4.5s ease-in-out infinite alternate}
+@keyframes m-pulse{from{filter:brightness(.82)}to{filter:brightness(1.22);transform:scale(1.03)}}
+.p-home .m-sc .tx{right:44%}
+.p-home .big .top{margin-top:20px;font-size:15px}.p-home .top small{display:block;font-size:14px;color:#7cc8ff;margin-bottom:5px}.p-home .top>span{display:block;padding:3px 0}.p-home .top b{color:#fff;font-weight:700}
+.p-home .top i{display:inline-flex;align-items:flex-end;gap:2px;height:13px;margin-right:9px}.p-home .top u{width:3px;height:100%;background:#4db8ff;transform-origin:0 100%;animation:m-eq .9s ease-in-out infinite alternate}.p-home .top u:nth-child(2){animation-duration:.62s}.p-home .top u:nth-child(3){animation-duration:1.15s}
+@keyframes m-eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+/* SnapBack: the real hat, and the logo on it changes */
+.p-home .m-hat{--bg:#fec107;--on:#17120a}
+.p-home .hat{position:absolute;left:50%;top:16px;width:min(330px,76%);aspect-ratio:820/760;translate:-50% 0;animation:m-hat 6s ease-in-out infinite alternate;filter:drop-shadow(0 22px 18px #6b4a0070)}
+.p-home .hat>img{width:100%;height:auto}
+@keyframes m-hat{from{transform:rotate(-5deg)}to{transform:rotate(4deg) translateY(-8px)}}
+.p-home .hat .patch{position:absolute;left:41.5%;top:38%;width:27%;border-radius:5px;transform:rotate(-7deg) skewY(2deg);opacity:0;animation:m-patch 9s infinite}.p-home .hat .patch:nth-of-type(3){animation-delay:3s}.p-home .hat .patch:nth-of-type(4){animation-delay:6s}
+@keyframes m-patch{0%{opacity:0;scale:.7}5%,33%{opacity:1;scale:1}38%,100%{opacity:0}}
+/* DJ ZAO: its own decks */
+.p-home .m-dj{--bg:#07070d}
+.p-home .m-dj .decks{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:auto;mask:linear-gradient(#000 48%,transparent 88%)}
+/* Zoostr */
+.p-home .m-zoo{--bg:#c5f73b;--on:#0b0d05}
+.p-home .m-zoo .bolt{position:absolute;right:20px;top:20px;width:112px;height:112px;border-radius:50%;animation:m-bolt 3.2s ease-in-out infinite}
+@keyframes m-bolt{0%,60%,100%{transform:none}68%{transform:rotate(-12deg) scale(1.1)}76%{transform:rotate(9deg) scale(1.1)}84%{transform:rotate(-4deg)}}
+.p-home .m-zoo strong{display:block;font-size:46px;font-weight:850;font-stretch:112%;letter-spacing:-.045em;line-height:1;margin-bottom:16px}.p-home .m-zoo strong small{display:block;font-size:15px;font-weight:600;font-stretch:100%;letter-spacing:0;margin-top:5px}
+/* WaveWarZ Africa: the poster whole, its words under it */
+.p-home .m-wwa{--bg:#14062b}.p-home .m-wwa .wh{height:236px}.p-home .m-wwa .tx{bottom:18px}.p-home .m-wwa h3{font-size:25px;margin-bottom:4px}
+/* Sparkz: the projects go round the fire */
+.p-home .m-spk{--bg:radial-gradient(60% 90% at 74% 50%,#a8420c,#2a1006 62%,#160a06)}
+.p-home .ring{position:absolute;right:26px;top:50%;width:290px;height:290px;margin-top:-145px}
+.p-home .ring .core{position:absolute;inset:27%;width:46%;height:46%;border-radius:50%;box-shadow:0 0 70px 18px #ff7a1a99;animation:m-fire 1.9s ease-in-out infinite alternate}
+@keyframes m-fire{to{box-shadow:0 0 100px 34px #ffa133b3;transform:scale(1.04)}}
+.p-home .ring>span{position:absolute;inset:0;animation:m-round 24s linear infinite}.p-home .ring>span img{position:absolute;left:50%;top:0;width:58px;height:58px;margin-left:-29px;border-radius:14px;box-shadow:0 8px 20px #0009;animation:m-round 24s linear infinite reverse;animation-delay:inherit}
+@keyframes m-round{to{transform:rotate(360deg)}}
+.p-home .m-spk .tx{right:360px}
+/* the rest */
+.p-home .more{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 24px;margin:36px 0 34px}
+.p-home .more a{display:block}.p-home .more .plogo{width:52px;height:52px}.p-home .more a>span{display:block;margin-top:11px;font-size:14.5px;line-height:1.45;color:var(--dim)}.p-home .more b{display:block;color:#fff;font-size:17px;line-height:1.3;margin-bottom:2px}.p-home .more a:hover b{color:var(--gold)}.p-home .more em{font-style:normal;color:#7ef0a8}
+@media(prefers-reduced-motion:reduce){.p-home .hat .patch:nth-of-type(2){opacity:1}.p-home .ring>span:nth-of-type(1){transform:rotate(0deg)}.p-home .ring>span:nth-of-type(2){transform:rotate(60deg)}.p-home .ring>span:nth-of-type(3){transform:rotate(120deg)}.p-home .ring>span:nth-of-type(4){transform:rotate(180deg)}.p-home .ring>span:nth-of-type(5){transform:rotate(240deg)}.p-home .ring>span:nth-of-type(6){transform:rotate(300deg)}.p-home .ring>span:nth-of-type(2) img{transform:rotate(-60deg)}.p-home .ring>span:nth-of-type(3) img{transform:rotate(-120deg)}.p-home .ring>span:nth-of-type(4) img{transform:rotate(-180deg)}.p-home .ring>span:nth-of-type(5) img{transform:rotate(-240deg)}.p-home .ring>span:nth-of-type(6) img{transform:rotate(-300deg)}}
+@media(max-width:1100px) and (min-width:901px){.p-home .m-spk .tx{right:300px}.p-home .ring{width:240px;height:240px;margin-top:-120px}}
+@media(max-width:900px){
+.p-home .big{display:flex;flex-direction:column;gap:12px}
+.p-home .big .tx{left:20px;right:20px;bottom:20px}
+.p-home .m-sc a{height:500px}.p-home .m-sc .art{right:0;left:0;margin:auto;width:min(100%,360px);height:auto;mask:linear-gradient(#000 60%,transparent 96%)}.p-home .m-sc .tx{right:20px}
+.p-home .m-hat a{height:430px}.p-home .m-dj a{height:auto;min-height:300px}.p-home .m-zoo a{height:300px}.p-home .m-wwa a{height:360px}.p-home .m-spk a{height:480px}
+.p-home .m-spk{--bg:radial-gradient(90% 60% at 50% 34%,#a8420c,#2a1006 62%,#160a06)}.p-home .m-spk .tx{right:20px}.p-home .ring{right:auto;left:50%;top:34px;margin:0 0 0 -145px}
+.p-home .more{grid-template-columns:1fr 1fr;gap:24px 16px}}

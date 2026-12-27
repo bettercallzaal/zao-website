@@ -16,6 +16,6 @@
 @supports(animation-timeline:view()){
 .z .sec :is(h2,.lead),.z .end h2{animation:z-up linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
 @keyframes z-up{from{opacity:.12;transform:translateY(16px)}}
-.z .sec :is(.tiles,.rows,.next ul,.grid)>li,.z .bld li,.z .road li,.z .lead2 li,.z .tv li{animation:z-in linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+.z .sec :is(.tiles,.rows,.next ul,.grid)>li,.z .made li,.z .road li,.z .lead2 li,.z .tv li{animation:z-in linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
 @keyframes z-in{from{opacity:.1;transform:translateY(54px) scale(.96)}}
 }}

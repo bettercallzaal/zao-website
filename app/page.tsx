@@ -1,11 +1,10 @@
 import Pic, { Whole } from '@/components/z/Pic'
-import { A, Btn, Shell, ext } from '@/components/z/kit'
+import { Btn, Shell, ext } from '@/components/z/kit'
 import { LineUp, Loop, RespectBar, Roster, StageScreen, Where, type Venue } from '@/components/home/HomeClient'
 import { Board } from '@/components/home/Board'
-import { ProjectLogo } from '@/components/z/ProjectLogo'
+import { Builds } from '@/components/home/Builds'
 import { CUTS, cutSrc } from '@/lib/art'
-import { ECOSYSTEM } from '@/lib/constants'
-import { DOORS, getPulses } from '@/lib/frontdoor'
+import { getPulses } from '@/lib/frontdoor'
 import { STORY } from '@/lib/press'
 import { fmtNum, getTopArtists, getLatestBattle, getResults, getWaveWarZStats } from '@/lib/wavewarz'
 import { WEBFLOW_MEMBERS } from '@/lib/webflowMembers'
@@ -42,11 +41,6 @@ export default async function Home() {
   const [ww, everyone, pulses, battle, results] = await Promise.all([getWaveWarZStats(), getTopArtists(200), getPulses(), getLatestBattle((n) => !!photoOf(n)), getResults()])
   const top = everyone.slice(0, 5)
   const venues = VENUES.map((v) => (v.name === 'WaveWarZ' ? { ...v, signal: pulses.wavewarz?.text } : v))
-  const shown = new Set(VENUES.map((v) => v.name))
-  const builds = [
-    ...DOORS.filter((d) => !shown.has(d.name)).map((d) => ({ name: d.name, what: d.what, href: d.href, signal: d.pulse && pulses[d.pulse]?.text })),
-    ...ECOSYSTEM.filter((p) => !shown.has(p.name) && !DOORS.some((d) => d.name === p.name)).map((p) => ({ name: p.name, what: p.blurb, href: p.href, signal: undefined })),
-  ].sort((a, b) => Number(a.what.startsWith('Ended')) - Number(b.what.startsWith('Ended')))
   const pfps = new Map(everyone.map((a) => [plain(a.name), a.pfp]))
   const faceOf = (name: string, pfp?: string | null) => PICS[plain(name)] ?? photoOf(name) ?? pfp ?? pfps.get(plain(name)) ?? null
 
@@ -125,22 +119,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="bld sec">
-        <div className="w">
-          <h2>Built by the community.</h2>
-          <ul>
-            {builds.map((p) => (
-              <li key={p.name}>
-                <A href={p.href}>
-                  <ProjectLogo name={p.name} />
-                  <span><b>{p.name}</b>{p.what}{p.signal && <em>{p.signal}</em>}</span>
-                </A>
-              </li>
-            ))}
-          </ul>
-          <div className="full"><Btn href="/projects" line>All projects</Btn></div>
-        </div>
-      </section>
+      <Builds pulses={pulses} />
 
       <section className="fin">
         <div className="w">

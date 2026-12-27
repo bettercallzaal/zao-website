@@ -49,6 +49,11 @@ export const LINK_GROUPS: LinkGroup[] = [
       // Added 2026-11-28 (ORD-952): live projects already on the home doors (lib/frontdoor.ts),
       // blurbs copied from there word for word. Each returned HTTP 200 that day.
       { name: 'Zuke', blurb: 'Live audio rooms for the community.', href: 'https://zuke.thezao.com' },
+      // Added 2026-12-27 (IMan). Each returned HTTP 200 that day.
+      { name: 'DJ ZAO', blurb: 'The DJ that only plays ZAO artists. Or mix it yourself on two decks.', href: 'https://dj.thezao.com' },
+      { name: 'SnapBack', blurb: 'Put your logo on the hat and mint it on Base.', href: 'https://snapback.thezao.com' },
+      { name: 'Zoostr', blurb: 'Switch it on once and it likes Farcaster posts that mention The ZAO. Runs on Boostr.', href: 'https://trysparkz.com/c/zoostr' },
+      { name: 'Zocial', blurb: 'Short posts written on Base, signed from your own wallet.', href: 'https://zaodevz.github.io/zocial/' },
       { name: 'ZAOlingo', blurb: 'Learn to build with Claude Code, a few minutes a day.', href: 'https://zaolingo.vercel.app' },
       { name: 'channelz', blurb: 'A Farcaster client with your channels your way.', href: 'https://channelz-lilac.vercel.app' },
       { name: 'ZAO Video Editor', blurb: 'Fast clips, in the browser.', href: 'https://zao-video-editor.vercel.app' },
