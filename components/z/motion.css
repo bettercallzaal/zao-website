@@ -1,0 +1,21 @@
+/* Motion for every page. All of it is transform and opacity, so an old phone can keep up, and
+   site.css switches every bit of it off under reduced motion. A browser without scroll timelines
+   simply shows the page as it is. */
+@media(prefers-reduced-motion:no-preference){
+/* the coloured top of a page breathes: two lights behind the words take over from each other. They stay inside
+   the top by themselves, so it is never clipped: the date on Calendar hangs over its edge, and so does the menu */
+.z>.hd{position:relative;isolation:isolate}
+.z:not(.p-home)>.hd:is(:before,:after){content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;animation:z-glow 9s ease-in-out infinite alternate}
+.z:not(.p-home)>.hd:before{background:radial-gradient(52% 78% at 16% 24%,#ffffff33,transparent 72%),radial-gradient(44% 70% at 74% 84%,#fec1073d,transparent 72%)}
+.z:not(.p-home)>.hd:after{background:radial-gradient(48% 74% at 52% 88%,#ffffff2b,transparent 72%),radial-gradient(46% 74% at 94% 14%,#fec10738,transparent 72%),radial-gradient(40% 60% at 4% 80%,#00000040,transparent 72%);animation-direction:alternate-reverse}
+@keyframes z-glow{from{opacity:0}to{opacity:1}}
+@keyframes z-air{from{transform:translate(-7%,-5%) rotate(-5deg)}to{transform:translate(8%,7%) rotate(7deg) scale(1.15)}}
+.z .end{position:relative;isolation:isolate;overflow:clip}.z .end:before{content:"";position:absolute;z-index:-1;inset:-60% -10%;background:radial-gradient(30% 50% at 24% 50%,#2f6bd98c,transparent 72%),radial-gradient(26% 46% at 78% 46%,#fec1072e,transparent 72%);animation:z-air 14s ease-in-out infinite alternate-reverse}
+/* logos take turns to catch the light */
+.z .plogo{animation:z-tilt 9s ease-in-out infinite}.z li:nth-child(3n+2) .plogo{animation-delay:-3s}.z li:nth-child(3n) .plogo{animation-delay:-6s}@keyframes z-tilt{0%,72%,100%{rotate:0deg;translate:0 0}80%{rotate:-6deg;translate:0 -4px}90%{rotate:4deg;translate:0 0}}
+@supports(animation-timeline:view()){
+.z .sec :is(h2,.lead),.z .end h2{animation:z-up linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+@keyframes z-up{from{opacity:.12;transform:translateY(16px)}}
+.z .sec :is(.tiles,.rows,.next ul,.grid)>li,.z .made li,.z .road li,.z .lead2 li,.z .tv li{animation:z-in linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+@keyframes z-in{from{opacity:.1;transform:translateY(54px) scale(.96)}}
+}}

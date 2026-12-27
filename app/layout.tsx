@@ -1,6 +1,15 @@
 import type { Metadata } from 'next'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Reveal } from '@/components/Reveal'
+
+// One variable file: weight and width both move, so the whole site needs a single font.
+const archivo = localFont({
+  src: './fonts/archivo.woff2',
+  weight: '100 900',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  variable: '--font-archivo',
+})
 
 export const metadata: Metadata = {
   // Copy is derived from the thezao ICM box (the source of truth) - "decentralized
@@ -47,9 +56,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={archivo.variable}>
       <head>
-        <meta name="theme-color" content="#03182f" />
+        <meta name="theme-color" content="#0a0b10" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

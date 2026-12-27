@@ -1,264 +1,138 @@
-import Link from 'next/link'
-import { Fraunces } from 'next/font/google'
-import { Nav } from '@/components/Nav'
-import { Section } from '@/components/Section'
-import { Button } from '@/components/Button'
-import { Footer } from '@/components/Footer'
-import { StatTile } from '@/components/StatTile'
-import { ECOSYSTEM } from '@/lib/constants'
-import { getWaveWarZStats, getTopArtists, fmtNum } from '@/lib/wavewarz'
-import { BrandDoors } from '@/components/BrandDoors'
-import { RoomRings } from '@/components/room/RoomRings'
+import Pic, { Whole } from '@/components/z/Pic'
+import { Btn, Shell, ext } from '@/components/z/kit'
+import { LineUp, Loop, RespectBar, Roster, StageScreen, Where, type Venue } from '@/components/home/HomeClient'
+import { Board } from '@/components/home/Board'
+import { Builds } from '@/components/home/Builds'
+import { CUTS, cutSrc } from '@/lib/art'
 import { getPulses } from '@/lib/frontdoor'
 import { STORY } from '@/lib/press'
+import { fmtNum, getTopArtists, getLatestBattle, getResults, getWaveWarZStats } from '@/lib/wavewarz'
+import { WEBFLOW_MEMBERS } from '@/lib/webflowMembers'
+import '@/components/home/home.css'
 
-// The Room (concept C, PR 70) is the homepage. This is a proposal: it waits on Zaal and on
-// Brian (design lead) before it ships. Copy is limited to what is already on the live site
-// or on https://context.thezao.com/thezao.
+// The home page leads with the artists. Look approved by IMan, 2026-12-26. It waits on Zaal and
+// on Brian (design lead) before it ships.
+//
+// WaveWarZ Africa and SONGCHAINN are not ZAO products: they are described in their own words
+// and linked, nothing more.
+const VENUES: Venue[] = [
+  { name: 'WaveWarZ', text: 'Song against song on Solana. Fans trade the result and the artists get paid, automatically, on every battle.', href: 'https://wavewarz.com', art: '/art/ww.webp', ground: '#0b1440', key: '#7ef0a8' },
+  { name: 'WaveWarZ Africa', text: 'The hottest artists across Africa in real-time live battle rooms. Compete, vote, host, discover.', href: 'https://www.songchainn.com/wavewarz-africa', art: '/art/wwa-bg.webp', ground: '#14062b', key: '#ffb52e' },
+  { name: 'SONGCHAINN', text: 'Free music streaming where artists are paid direct. Press play: no account and no wallet needed.', href: 'https://www.songchainn.com', art: '/art/sc.webp', ground: '#03172a', key: '#4db8ff' },
+  { name: 'COC Concertz', text: 'A recurring concert series in the metaverse.', href: 'https://cocconcertz.com', art: '/art/coc.webp', ground: '#111203', key: '#d9dd2b' },
+  { name: 'ZAOstock', text: 'A free, artist-run festival in Ellsworth, Maine. Held October 3, 2026. Next: Fall 2027, place to be announced.', href: 'https://zaostock.com', art: '/home/f-stock.webp', ground: '#8f2a0b', key: '#ffd08a' },
+]
 
-const serif = Fraunces({ subsets: ['latin'], weight: ['400', '700'], style: ['normal', 'italic'] })
+// A picture for each step of the road, in STORY order. The poster is ZAO-PALOOZA's own, from its
+// event page; the last one is real footage from the ZAOstock stage.
+const ROAD = ['/road/palooza.webp', '/home/chella.webp', '/art/ww.webp', null]
+// Three of our artists, for the closing invitation.
+const CREW = ['timi-wale-lomo', 'nessytherilla', 'losi']
+
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
+// WaveWarZ battle names that differ from the member's name here.
+const BATTLE_NAMES: Record<string, string> = { r3plic4nt: 'shawnsporter', aporkalypse: 'aporkalypse78' }
+// Battle artists who are not on our members page, with the picture WaveWarZ shows for them.
+const PICS: Record<string, string> = { one: '/home/one.webp' }
+const photoOf = (name: string) =>
+  WEBFLOW_MEMBERS.find((m) => m.slug === BATTLE_NAMES[plain(name)] || plain(m.name) === plain(name) || plain(m.slug) === plain(name))?.photo
 
 export default async function Home() {
-  const [ww, topArtists, pulses] = await Promise.all([getWaveWarZStats(), getTopArtists(5), getPulses()])
+  const [ww, everyone, pulses, battle, results] = await Promise.all([getWaveWarZStats(), getTopArtists(200), getPulses(), getLatestBattle((n) => !!photoOf(n)), getResults()])
+  const top = everyone.slice(0, 5)
+  const venues = VENUES.map((v) => (v.name === 'WaveWarZ' ? { ...v, signal: pulses.wavewarz?.text } : v))
+  const pfps = new Map(everyone.map((a) => [plain(a.name), a.pfp]))
+  const faceOf = (name: string, pfp?: string | null) => PICS[plain(name)] ?? photoOf(name) ?? pfp ?? pfps.get(plain(name)) ?? null
 
   return (
-    <main className="min-h-screen overflow-x-hidden">
-      <Nav />
-
-      {/* The front door: every ZAO brand, one click to its own site (Zaal, 2026-10-28). */}
-      <BrandDoors pulses={pulses} />
-
-      {/* The Room: the thesis, then the people in it. */}
-      <div className="mx-auto max-w-6xl px-4 pt-12 text-center sm:px-8 sm:pt-20">
-        <p className="zao-eyebrow text-xs font-medium uppercase tracking-[0.18em]" style={{ color: 'var(--zao-cream)' }}>
-          A decentralized impact network for artists
-        </p>
-        <h1 className={`${serif.className} mx-auto mt-5 max-w-4xl text-5xl leading-[1.02] sm:text-7xl`}>
-          A home where artists <em style={{ color: 'var(--zao-cream)' }}>own their work.</em>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed" style={{ color: 'var(--zao-cream-dim)' }}>
-          The ZAO hands artists back their profit margin, their data and their IP, and governs itself
-          with a vote you earn, not one you buy. These are some of the people in the room.
-        </p>
-      </div>
-
-      <RoomRings />
-
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8" style={{ borderTop: '1px solid var(--zao-border)' }}>
-        <h2 className={`${serif.className} max-w-3xl text-4xl leading-tight sm:text-5xl`}>
-          How a room works. <em style={{ color: 'var(--zao-cream)' }}>Earned, not bought.</em>
-        </h2>
-        <ol className="mt-12 grid gap-10 sm:grid-cols-3" style={{ counterReset: 'zao-step' }}>
-          <li className="zao-room-step">
-            <p className="text-xl font-semibold">Show up</p>
-            <p className="mt-2 leading-relaxed" style={{ color: 'var(--zao-cream-dim)' }}>
-              Weekly rooms where members rank each other&apos;s work.
-            </p>
-          </li>
-          <li className="zao-room-step">
-            <p className="text-xl font-semibold">Get ranked by peers</p>
-            <p className="mt-2 leading-relaxed" style={{ color: 'var(--zao-cream-dim)' }}>
-              Reputation is built weekly by peers, based on real contribution.
-            </p>
-          </li>
-          <li className="zao-room-step">
-            <p className="text-xl font-semibold">Earn Respect</p>
-            <p className="mt-2 leading-relaxed" style={{ color: 'var(--zao-cream-dim)' }}>
-              Respect is an onchain reputation on Optimism. It cannot be bought, sold, or transferred.
-            </p>
-          </li>
-        </ol>
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <Button href="/papers" variant="primary">
-            Read the whitepaper
-          </Button>
-          <Button href="/zao-leaderboard" variant="secondary">
-            How Respect works
-          </Button>
+    <Shell name="home" head={<LineUp title="A home where artists own their work." />}>
+      <section className="live sec">
+        <div className="w">
+          <div className="hd">
+            <h2>Live, on our own stage.</h2>
+            <p>ZAOstock, Ellsworth, Maine, October 3, 2026. Seven acts, one street, streamed all day.</p>
+          </div>
+          <StageScreen />
         </div>
       </section>
 
-      {/* The story so far, as a numbered path, each step linked to its proof (Zaal, 17 Nov,
-          from the attabotty.art review, ZAOresearch doc 2506). */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8" style={{ borderTop: '1px solid var(--zao-border)' }}>
-        <p className="zao-eyebrow text-xs font-medium uppercase tracking-[0.18em]" style={{ color: 'var(--zao-cream)' }}>
-          The story so far
-        </p>
-        <ol className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {STORY.map((s) => (
-            <li key={s.step}>
-              <p className="text-sm tabular-nums" style={{ color: 'var(--zao-cream-dim)' }}>
-                {s.step} / {String(STORY.length).padStart(2, '0')}
+      <Where venues={venues} battle={battle?.map((f) => ({ ...f, photo: photoOf(f.name)! })) ?? null} />
+
+      {(ww || top.length > 0) && (
+        <section className="brd sec">
+          <div className="w">
+            <h2>Top of the WaveWarZ board right now.</h2>
+            {ww && (
+              <p className="nums">
+                <span><b>{fmtNum(ww.battles)}</b>battles</span>
+                <span><b>{fmtNum(ww.volumeSol)} SOL</b>traded</span>
+                <span><b>{fmtNum(ww.artists)}</b>artists</span>
+                <span><b>{fmtNum(ww.songs)}</b>songs</span>
               </p>
-              <p className={`${serif.className} mt-2 text-2xl`}>{s.title}</p>
-              <p className="mt-2 leading-relaxed" style={{ color: 'var(--zao-cream-dim)' }}>{s.body}</p>
-              <a href={s.href} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm underline" style={{ color: 'var(--zao-cream)' }}>
-                {s.proof}
-              </a>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-10">
-          <Button href="/press" variant="secondary">
-            Press, with proof
-          </Button>
+            )}
+            {top.length > 0 && (
+              <Board
+                rows={top.map((a) => ({ name: a.name, wins: a.wins, losses: a.losses, photo: faceOf(a.name, a.pfp) }))}
+                results={results.map((r) => ({ ...r, photo: faceOf(r.winner) }))}
+              />
+            )}
+            <div className="full"><Btn href="https://wavewarz.info">Full board</Btn></div>
+          </div>
+        </section>
+      )}
+
+      <section className="res sec">
+        <div className="w">
+          <div className="t">
+            <h2>Here a vote is earned. Nobody can buy one.</h2>
+            <p>
+              Every week members meet in small rooms and rank each other’s work. The ranking pays Respect, an onchain
+              reputation on Optimism that cannot be bought, sold or transferred.
+            </p>
+          </div>
+          <RespectBar />
         </div>
       </section>
 
-      {/* Luma events: reuse the calendar embed already used on /calendar. */}
-      <Section eyebrow="Events" heading="Events in The ZAO">
-        <div
-          className="overflow-hidden rounded"
-          style={{ border: '1px solid var(--zao-border)', backgroundColor: 'var(--zao-panel)' }}
-        >
-          <iframe
-            src="https://luma.com/embed/calendar/cal-jPH4al7AMlXzdNN/events"
-            title="Upcoming events in The ZAO"
-            className="w-full"
-            style={{ height: '520px', border: 'none' }}
-            loading="lazy"
-            allowFullScreen
-          />
-        </div>
-        <div className="mt-6 flex justify-center">
-          <Button href="https://luma.com/zao" variant="secondary" external>
-            See all ZAO events on Luma
-          </Button>
-        </div>
-      </Section>
+      <section className="ros sec">
+        <Roster people={WEBFLOW_MEMBERS.map(({ slug, name, photo }) => ({ slug, name, photo }))} />
+      </section>
 
-      {/* Proof - WaveWarZ, live on-chain (real, verifiable) */}
-      <Section eyebrow="Live data" heading="WaveWarZ, live on-chain">
-        <p className="-mt-4 mb-8 max-w-2xl" style={{ color: 'var(--zao-cream-dim)' }}>
-          Receipts, not vanity. WaveWarZ - the ecosystem&apos;s music-battle platform on Solana -
-          runs entirely on-chain. These figures are pulled live from its API.
-        </p>
-        {ww ? (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
-            <StatTile value={fmtNum(ww.battles)} label="Music battles" />
-            <StatTile value={`${fmtNum(ww.volumeSol)} SOL`} label="Traded on-chain" />
-            <StatTile value={fmtNum(ww.artists)} label="Artists competing" />
-            <StatTile value={fmtNum(ww.songs)} label="Songs battled" />
-          </div>
-        ) : (
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            Live battle data at{' '}
-            <a href="https://wavewarz.info" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--zao-cream)' }}>
-              wavewarz.info
-            </a>
-            .
-          </p>
-        )}
-
-        {topArtists.length > 0 && (
-          <div className="mt-10">
-            {/* Ranked board: designed by IMan (ZAODEVZ/thezao.com-iman-ui), card 9407 */}
-            <div
-              className="overflow-hidden rounded-xl"
-              style={{ border: '1px solid var(--zao-border)', backgroundColor: 'var(--zao-panel)' }}
-            >
-              <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-                <p className="zao-eyebrow text-xs font-medium uppercase tracking-[0.18em]" style={{ color: 'var(--zao-cream)' }}>
-                  Top of the leaderboard right now
-                </p>
-                <a
-                  href="https://wavewarz.info"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 text-sm"
-                  style={{ color: 'var(--zao-cream-dim)' }}
-                >
-                  Full board
+      <section className="road sec">
+        <div className="w">
+          <h2>The road so far.</h2>
+          <ol>
+            {STORY.map((s, i) => (
+              <li key={s.step}>
+                <a href={s.href} {...ext}>
+                  <span className="ph">
+                    {ROAD[i] ? <Whole src={ROAD[i]!} alt="" width={720} height={720} sizes="(min-width: 901px) 280px, 90vw" /> : <Loop clip="crown" />}
+                  </span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  <u>{s.proof}</u>
                 </a>
-              </div>
-              <ol>
-                {topArtists.map((a, i) => {
-                  const played = a.wins + a.losses
-                  const share = played > 0 ? Math.round((a.wins / played) * 100) : 0
-                  return (
-                    <li
-                      key={a.name}
-                      className="flex items-center gap-4 px-4 py-4 sm:px-6"
-                      style={i < topArtists.length - 1 ? { borderBottom: '1px solid var(--zao-border)' } : undefined}
-                    >
-                      <span className={`zao-rank${i < 3 ? ` zao-rank-${i + 1}` : ''}`}>{i + 1}</span>
-                      <span className="min-w-0 flex-1 font-semibold [overflow-wrap:anywhere]" style={{ color: 'var(--zao-text)' }}>
-                        {a.name}
-                      </span>
-                      <span className="flex shrink-0 items-center gap-3">
-                        <span
-                          className="hidden h-1.5 w-16 overflow-hidden rounded sm:block"
-                          style={{ backgroundColor: 'rgba(225, 87, 87, 0.35)' }}
-                          aria-hidden="true"
-                        >
-                          <span className="block h-full rounded" style={{ width: `${share}%`, backgroundColor: '#3fbf7f' }} />
-                        </span>
-                        <span className="text-sm font-bold tabular-nums" style={{ color: 'var(--zao-cream-dim)' }}>
-                          {a.wins}W - {a.losses}L
-                        </span>
-                      </span>
-                    </li>
-                  )
-                })}
-              </ol>
-            </div>
-          </div>
-        )}
-      </Section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8" style={{ borderTop: '1px solid var(--zao-border)' }}>
-        <h2 className={`${serif.className} text-4xl sm:text-5xl`}>What the rooms build</h2>
-        <ul className="mt-10">
-          {ECOSYSTEM.map((p) => (
-            <li key={p.name} style={{ borderTop: '1px solid var(--zao-border)' }}>
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:gap-10"
-              >
-                <span className={`${serif.className} text-3xl transition-colors group-hover:text-[var(--zao-cream)] sm:w-80 sm:shrink-0`}>
-                  {p.name}
-                </span>
-                <span style={{ color: 'var(--zao-cream-dim)' }}>{p.blurb}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8">
-          <Link href="/projects" className="underline underline-offset-4" style={{ color: 'var(--zao-cream)' }}>
-            All projects
-          </Link>
-        </p>
-      </section>
-
-      <section className="px-4 py-20 text-center sm:px-8" style={{ borderTop: '1px solid var(--zao-border)' }}>
-        <h2 className={`${serif.className} mx-auto max-w-3xl text-4xl leading-tight sm:text-6xl`}>
-          There is a <em style={{ color: 'var(--zao-cream)' }}>seat</em> for you.
-        </h2>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <a
-            href="https://luma.com/zao"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full px-7 py-3 font-bold"
-            style={{ backgroundColor: 'var(--zao-cream)', color: 'var(--zao-dark)' }}
-          >
-            Join the next room
-          </a>
-          <a
-            href="https://farcaster.xyz/~/channel/zao"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full px-7 py-3"
-            style={{ border: '1px solid var(--zao-border)' }}
-          >
-            Say hi on /zao
-          </a>
+              </li>
+            ))}
+          </ol>
+          <Btn href="/press">Press, with proof</Btn>
         </div>
       </section>
 
-      <Footer />
-    </main>
+      <Builds pulses={pulses} />
+
+      <section className="fin">
+        <div className="w">
+          <div className="crew">
+            {CREW.map((slug) => <Pic key={slug} src={cutSrc(slug)} alt="" width={CUTS[slug].w} height={CUTS[slug].h} sizes="340px" />)}
+          </div>
+          <h2>There is a seat for you.</h2>
+          <div className="bs">
+            <Btn href="https://luma.com/zao">Join the next room</Btn>
+            <Btn href="https://farcaster.xyz/~/channel/zao" line>Say hi on /zao</Btn>
+          </div>
+        </div>
+      </section>
+    </Shell>
   )
 }

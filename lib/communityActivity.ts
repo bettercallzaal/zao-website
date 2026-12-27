@@ -59,7 +59,7 @@ export const WAVEWARZ_HANDLES: Record<string, string> = {
   'ace1yoda': 'ace1yoda',
   'kata7yst': 'kata7yst',
   'metaverseslim': 'metaverseslim',
-  'nemesisladyryn': 'nemesisladyryn',
+  'n3m3sis': 'nemesisladyryn',
   'nftwonderfull': 'nftwonderfull',
   'ozthecryptogoat': 'ozthecryptogoat',
   'retrospect': 'retrospect',

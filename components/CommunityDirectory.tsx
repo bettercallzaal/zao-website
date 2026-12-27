@@ -5,6 +5,7 @@ import { MemberCard } from '@/components/MemberCard'
 import type { WebflowMember } from '@/lib/webflowMembers'
 import { ACTIVITY_GROUPS, ORIGINS, type ActivityGroup, type Origin } from '@/lib/communityLabels'
 import type { DetailMap, MemberDetail, PublicOrigins } from '@/lib/communityDetail'
+import { arrange, byRank, isLead } from '@/lib/memberOrder'
 import { buildSignInMessage, toHexUtf8 } from '@/lib/gateCore'
 
 // Token gate (iman-desk #195, design by IMan; Zaal, 13 Dec 2026: OG Respect or
@@ -23,8 +24,6 @@ const NO_DETAIL: MemberDetail = { group: 'alumni', score: 0, line: null }
 // this"). A member with more than one door sits under the first one in ORIGINS order.
 type Sort = 'origin' | 'active' | 'az'
 
-const chipBase = 'rounded-full px-3 py-1 text-xs font-medium transition-all hover:scale-[1.03] sm:text-sm'
-
 function Chip({
   on,
   onClick,
@@ -39,12 +38,7 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={chipBase}
-      style={
-        on
-          ? { backgroundColor: 'var(--zao-cream)', color: 'var(--zao-dark)', border: '1px solid var(--zao-cream)' }
-          : { border: '1px solid var(--zao-border)', color: 'var(--zao-cream-dim)', backgroundColor: 'var(--zao-panel)' }
-      }
+      className="chip"
     >
       {children}
     </button>
@@ -53,14 +47,9 @@ function Chip({
 
 function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-      <span
-        className="shrink-0 text-xs font-medium uppercase tracking-[0.18em] sm:w-28"
-        style={{ color: 'var(--zao-cream-faint)' }}
-      >
-        {label}
-      </span>
-      <div className="flex flex-wrap gap-2">{children}</div>
+    <div className="frow">
+      <span>{label}</span>
+      <div>{children}</div>
     </div>
   )
 }
@@ -114,26 +103,18 @@ function GatePanel({ onDetail }: { onDetail: (d: DetailMap) => void }) {
   }
 
   return (
-    <div className="space-y-3 rounded p-4 sm:p-5" style={{ border: '1px solid var(--zao-border)' }}>
-      <p className="text-sm" style={{ color: 'var(--zao-cream-dim)' }}>
-        Members who hold OG Respect or ZOR can sign in with their wallet to see who is most active: WaveWarZ battles,
-        shows played, and the activity and role filters. Signing proves you hold the wallet. It costs nothing and
-        sends nothing.
-      </p>
-      <button
-        type="button"
-        onClick={signIn}
-        disabled={busy}
-        className={chipBase}
-        style={{ backgroundColor: 'var(--zao-cream)', color: 'var(--zao-dark)', border: '1px solid var(--zao-cream)' }}
-      >
+    <div className="gate">
+      <div>
+        <p>
+          Members who hold OG Respect or ZOR can sign in with their wallet to see who is most active: WaveWarZ battles,
+          shows played, and the activity and role filters. Signing proves you hold the wallet. It costs nothing and
+          sends nothing.
+        </p>
+        {note && <p className="note" role="status">{note}</p>}
+      </div>
+      <button type="button" onClick={signIn} disabled={busy} className="b">
         {busy ? 'Checking...' : 'Sign in with wallet'}
       </button>
-      {note && (
-        <p className="text-xs" style={{ color: 'var(--zao-cream-faint)' }}>
-          {note}
-        </p>
-      )}
     </div>
   )
 }
@@ -165,7 +146,7 @@ export function CommunityDirectory({ members, origins }: { members: WebflowMembe
   )
 }
 
-const azSort = (a: WebflowMember, b: WebflowMember) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
+const LEAD_TITLE = 'Leading The ZAO'
 
 function homeOriginOf(origins: PublicOrigins, m: WebflowMember): Origin {
   const mine = origins[m.slug] ?? []
@@ -181,21 +162,22 @@ function PublicDirectory({
   origins: PublicOrigins
   onDetail: (d: DetailMap) => void
 }) {
-  const sections = ORIGINS.map((o) => ({
-    key: o.key,
+  const origin = ORIGINS.map((o) => ({
+    key: o.key as string,
     title: o.key === 'festivals' ? 'ZAO Festivals performers' : o.title,
-    items: members.filter((m) => homeOriginOf(origins, m) === o.key).sort(azSort),
-  })).filter((s) => s.items.length > 0)
+    items: arrange(members.filter((m) => !isLead(m) && homeOriginOf(origins, m) === o.key)),
+  }))
+  const sections = [{ key: 'lead', title: LEAD_TITLE, items: members.filter(isLead).sort(byRank) }, ...origin].filter((s) => s.items.length > 0)
 
   return (
-    <div className="space-y-8">
+    <div className="dir">
       <GatePanel onDetail={onDetail} />
       {sections.map((s) => (
-        <div key={s.key} className="space-y-4">
-          <h3 className="text-lg font-semibold sm:text-xl" style={{ color: 'var(--zao-cream)' }}>
+        <div key={s.key}>
+          <h3>
             {s.title}
           </h3>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+          <div className="tiles">
             {s.items.map((member) => (
               <MemberCard key={member.slug} member={member} />
             ))}
@@ -239,7 +221,7 @@ function HolderDirectory({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- activityFor reads only detail
   }, [members, origins, detail, role, group, origin])
 
-  const az = azSort
+  const az = byRank
 
   const byActivity = (a: WebflowMember, b: WebflowMember) => {
     const d = activityFor(b.slug).score - activityFor(a.slug).score
@@ -247,30 +229,33 @@ function HolderDirectory({
   }
   const homeOrigin = (m: WebflowMember): Origin => homeOriginOf(origins, m)
 
-  const sections: { key: string; title: string; sub?: string; items: WebflowMember[] }[] =
+  // Zaal and IMan Afrikah head every order; the rest follow the order that was picked.
+  const others = filtered.filter((m) => !isLead(m))
+  const ordered: { key: string; title: string; sub?: string; items: WebflowMember[] }[] =
     sort === 'az'
-      ? [{ key: 'all', title: '', items: [...filtered].sort(az) }]
+      ? [{ key: 'all', title: 'Everyone else', items: arrange(others) }]
       : sort === 'origin'
       ? ORIGINS.map((o) => ({
           key: o.key,
           title: o.key === 'festivals' ? 'ZAO Festivals performers' : o.title,
           sub: o.key === 'friends' ? 'came in through The ZAO itself' : 'most active first',
-          items: filtered.filter((m) => homeOrigin(m) === o.key).sort(byActivity),
+          items: others.filter((m) => homeOrigin(m) === o.key).sort(byActivity),
         })).filter((s) => s.items.length > 0)
       : ACTIVITY_GROUPS.map((g) => ({
           key: g.key,
           title: g.title,
           sub: g.sub,
-          items: filtered
+          items: others
             .filter((m) => activityFor(m.slug).group === g.key)
             .sort(byActivity),
         })).filter((s) => s.items.length > 0)
+  const sections = [{ key: 'lead', title: LEAD_TITLE, items: filtered.filter(isLead).sort(az) }, ...ordered].filter((s) => s.items.length > 0)
 
   const anyFilter = role !== null || group !== null || origin !== null
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3 rounded p-4 sm:p-5" style={{ border: '1px solid var(--zao-border)' }}>
+    <div className="dir">
+      <div className="filters">
         <FilterRow label="Order">
           <Chip on={sort === 'origin'} onClick={() => setSort('origin')}>
             Where they came in
@@ -312,33 +297,33 @@ function HolderDirectory({
             </Chip>
           ))}
         </FilterRow>
-        <p className="pt-1 text-xs" style={{ color: 'var(--zao-cream-faint)' }}>
+        <p>
           Activity counts WaveWarZ battles and ZAO shows played. Fractal attendance and new releases join the count next.
           {anyFilter ? ` Showing ${filtered.length} of ${members.length}.` : ''}{' '}
-          <button type="button" onClick={onSignOut} className="underline underline-offset-2">
+          <button type="button" onClick={onSignOut} className="u">
             Sign out
           </button>
         </p>
       </div>
 
       {filtered.length === 0 && (
-        <p style={{ color: 'var(--zao-cream-dim)' }}>Nobody matches those filters yet. Clear one and try again.</p>
+        <p>Nobody matches those filters yet. Clear one and try again.</p>
       )}
 
       {sections.map((s) => (
-        <div key={s.key} className="space-y-4">
+        <div key={s.key}>
           {s.title && (
-            <div className="flex items-baseline gap-3">
-              <h3 className="text-lg font-semibold sm:text-xl" style={{ color: 'var(--zao-cream)' }}>
+            <div className="ghead">
+              <h3>
                 {s.title}
               </h3>
-              <span className="text-xs" style={{ color: 'var(--zao-cream-faint)' }}>
+              <span>
                 {s.items.length}
-                {s.sub ? ` · ${s.sub}` : ''}
+                {s.sub ? `, ${s.sub}` : ''}
               </span>
             </div>
           )}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+          <div className="tiles">
             {s.items.map((member) => (
               <MemberCard key={member.slug} member={member} line={activityFor(member.slug).line} />
             ))}

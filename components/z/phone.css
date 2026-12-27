@@ -1,0 +1,33 @@
+/* Phone sizes for every page (Ernest, 2026-12-27: "the things are just too big"). Titles 30 to 34px, section
+   titles 22 to 24, words 15 to 16, tighter gaps, and a header in one tidy row. The computer look is untouched. */
+@media(max-width:640px){
+main.z.z{font-size:15px;line-height:1.5}
+main.z.z .sec{padding:44px 0}main.z.z .w{padding-left:18px;padding-right:18px}main.z.z .end{padding:40px 0}
+main.z.z h1{font-size:clamp(30px,8.4vw,34px);line-height:1.06}
+main.z.z h2{font-size:clamp(22px,6vw,24px);line-height:1.14}
+main.z.z h3{font-size:18px}
+main.z.z .lead{font-size:16px}main.z.z .hd .lead{margin:12px 0 18px}
+main.z.z .b{min-height:44px;padding:0 17px;font-size:15px}
+main.z.z .plogo{width:44px;height:44px;border-radius:11px}
+main.z.z .rows b{font-size:16px}
+main.z.z .zn{height:58px;padding:0 18px;gap:8px}
+main.z.z .zn .logo img{width:50px}
+main.z.z .zn .m{order:1;height:40px;min-height:40px;padding:0 15px;border-radius:99px;box-shadow:inset 0 0 0 1px currentColor;font-size:14px;font-weight:650}
+main.z.z .zn .go{order:2;height:40px;min-height:40px;padding:0 15px;font-size:14px}
+main.z.z .zn .all{top:58px}main.z.z .zn .all a{font-size:16px;min-height:46px}
+/* one whole artist at a time, and three whole people on Community: nobody's face is cut by an edge */
+main.z.p-home .sl.nx{display:none}
+main.z.p-community .hd .group{height:min(54vw,260px);justify-content:center;padding:0;overflow:visible}
+main.z.p-community .hd .group a{margin:0 -3vw}main.z.p-community .hd .group a:nth-child(n+4){display:none}
+main.z.p-home .top5 strong{font-size:34px}
+/* the big numbers: date sheet, Fractal circle, leaderboard total, About years */
+main.z.z .sheet{width:min(100%,260px)}main.z.z .sheet>b{font-size:72px}
+main.z.p-calendar .sheet{margin-bottom:-18px}
+main.z.z .room .mid b{font-size:42px}
+main.z.z .weeks .sum b{font-size:42px}
+main.z.p-about time{font-size:28px}main.z.p-about ol li:before{top:9px}
+/* footer: the last list runs in two columns under the other two, so nothing hangs alone */
+main.z.z .zf{padding:32px 0 28px}main.z.z .zf .g{padding:0 18px;gap:0 14px}main.z.z .zf .g>div{margin-bottom:14px}
+main.z.z .zf .g>ul:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:0 14px}
+main.z.z .zf li a{line-height:1.3}
+}

@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
-import { Nav } from '@/components/Nav'
-import { Section } from '@/components/Section'
-import { Container } from '@/components/Container'
-import { Button } from '@/components/Button'
-import { Footer } from '@/components/Footer'
+import { Btn, End, Shell } from '@/components/z/kit'
+import { TwelveWeeks } from '@/components/z/Interactive'
+import '@/components/z/more.css'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/zao-leaderboard' },
@@ -22,81 +20,61 @@ export const metadata: Metadata = {
 
 export default function Leaderboard() {
   return (
-    <main className="min-h-screen">
-      <Nav />
-
-      <section className="py-16 sm:py-24" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-        <Container>
-          <div className="space-y-6 sm:space-y-8">
-            <p className="text-xs font-medium uppercase tracking-[0.18em]" style={{ color: 'var(--zao-cream)' }}>
-              Leaderboard
-            </p>
-            <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
-              Respect is earned, not bought.
-            </h1>
-            <p className="max-w-2xl text-lg leading-relaxed sm:text-xl" style={{ color: 'var(--zao-text)' }}>
-              Standing in The ZAO is not something you buy. It is Respect - a reputation earned
-              through showing up and contributing, recorded onchain.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <Section heading="How it works">
-        <div className="max-w-2xl space-y-4">
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            Every week the community meets, and members share what they worked on. In small
-            groups, people rank each other on who contributed most. Those rankings mint Respect
-            onchain. Show up consistently, do the work, and your Respect - and your voice in
-            how The ZAO is run - grows.
-          </p>
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            Respect is non-transferable. You cannot sell it or send it - it is a record of
-            contribution, not a currency. That is the point: reputation that cannot be bought.
-          </p>
-        </div>
-      </Section>
-
-      <Section heading="Where the standings live">
-        <div className="max-w-2xl space-y-4">
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            The standings are settled onchain and in the weekly sessions. The most reliable way
-            to see where things stand - and to start earning - is to show up to a session and
-            follow along in the community.
-          </p>
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            The fractal has its own site, with how the weekly meeting works, the whitepaper and
-            the research behind Respect.
-          </p>
+    <Shell
+      name="board"
+      head={
+        <div className="w top">
           <div>
-            <Button href="https://fractal.thezao.com" variant="secondary" external>
-              Read how the fractal works
-            </Button>
+            <h1>Respect is earned, not bought.</h1>
+            <p className="lead">
+              Standing in The ZAO is a reputation earned through showing up and contributing, recorded onchain. This is how it
+              grows.
+            </p>
+          </div>
+          <TwelveWeeks />
+        </div>
+      }
+    >
+      <section className="light sec pair">
+        <div className="w">
+          <div>
+            <h2>Ranked by the people in the room.</h2>
+            <p>
+              Every week the community meets and members share what they worked on. In small groups, people rank each other on
+              who contributed most. Those rankings mint Respect onchain. Show up consistently, do the work, and your Respect
+              grows, and with it your voice in how The ZAO is run.
+            </p>
+          </div>
+          <div>
+            <h2>It stays with you.</h2>
+            <p>
+              Respect is non-transferable. You cannot sell it or send it: it is a record of contribution, not a currency. That
+              is the point, reputation that cannot be bought.
+            </p>
           </div>
         </div>
-      </Section>
-
-      <section className="py-16 sm:py-24">
-        <Container>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mb-6 text-3xl font-bold sm:text-4xl">Start earning</h2>
-            <p className="mb-8 text-base leading-relaxed sm:text-lg" style={{ color: 'var(--zao-cream-dim)' }}>
-              The door is open. Come to a session, share what you are building, and start
-              earning Respect.
-            </p>
-            <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <Button href="https://farcaster.xyz/~/channel/zao" variant="primary" external>
-                Join on Farcaster
-              </Button>
-              <Button href="/calendar" variant="secondary">
-                See the calendar
-              </Button>
-            </div>
-          </div>
-        </Container>
       </section>
-
-      <Footer />
-    </main>
+      <section className="where2">
+        <div className="w">
+          <div>
+            <h2>Where the standings live.</h2>
+            <p>
+              The standings are settled onchain and in the weekly sessions. The most reliable way to see where things stand,
+              and to start earning, is to show up to a session and follow along in the community.
+            </p>
+          </div>
+          <div>
+            <p>
+              The fractal has its own site, with how the weekly meeting works, the whitepaper and the research behind Respect.
+            </p>
+            <Btn href="https://fractal.thezao.com">Read how the fractal works</Btn>
+          </div>
+        </div>
+      </section>
+      <End title="Start earning." text="The door is open. Come to a session and share what you are building.">
+        <Btn href="https://farcaster.xyz/~/channel/zao">Join on Farcaster</Btn>
+        <Btn href="/calendar" line>See the calendar</Btn>
+      </End>
+    </Shell>
   )
 }

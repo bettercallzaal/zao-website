@@ -1,0 +1,34 @@
+/* Every picture fits: shown whole, with a soft blurred copy of itself behind when the box is another shape.
+   Only the copy moves, so no edge of the picture is ever pushed out of its box. */
+.z .wh{position:relative;display:block;overflow:hidden;isolation:isolate}
+.z .wh>:is(img,video){display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;margin:0;border-radius:0;box-shadow:none;background:none;transform:none}
+.z .wh>img.bk,.z.p-home .top5 li.on img.bk,.z.p-home .top5 li:first-child img.bk,.z.p-home .top5 li img.bk{position:absolute;z-index:-1;inset:-14%;width:128%;height:128%;max-width:none;object-fit:cover;opacity:1;filter:blur(16px) brightness(.62) saturate(1.2)}
+@media(prefers-reduced-motion:no-preference){.z .wh>img.bk{animation:wh-air 11s ease-in-out infinite alternate}@keyframes wh-air{from{transform:translate(-3%,-2%) scale(1.02)}to{transform:translate(3%,2%) scale(1.16) rotate(4deg)}}}
+
+/* page styles that crop or zoom a picture do not reach the whole one */
+.z .wh>:is(img,video):not(.bk){object-fit:contain!important;transform:none!important}
+
+/* where it is used */
+.z .tile .wh,.p-member .next .wh{aspect-ratio:1;border-radius:5px;background:#18181a;transition:transform .35s cubic-bezier(.2,.85,.25,1),box-shadow .35s,opacity .25s}
+.z .tile .wh{margin-bottom:10px}.z .tile:hover .wh{transform:translateY(-6px);box-shadow:0 14px 0 -8px #b3240f}.z .tile:hover .wh img{transform:none;box-shadow:none}.p-member .next ul:hover a:not(:hover) .wh{opacity:.45}.p-member .next ul:hover a:not(:hover) .wh img{opacity:1}
+.p-home .art>.wh{position:absolute;inset:0;opacity:0;transition:opacity .5s}.p-home .art>.wh.on{opacity:1}.p-home .art>.wh>img:not(.bk){position:relative;inset:auto;opacity:1;transition:none}.p-home .art>.wh>img.bk{transition:none}
+.p-home .road .ph>.wh{width:100%;height:100%}
+.p-home .pic .wh{width:100%;aspect-ratio:1;border-radius:6px}.p-home .pic .wh img{animation:none}.p-home .pic .wh{animation:face .6s cubic-bezier(.2,.85,.25,1)}
+.p-projects .im:not(.pad) img{object-fit:contain}.p-projects .near .wh{height:210px;border-radius:6px;margin-bottom:12px}.p-projects .near .wh img:not(.bk){height:100%;margin:0;object-fit:contain}
+/* the stage: 16 by 9 clips, whole in every button. The first button is wide, so its name stands beside it */
+.p-home .tv{grid-template-columns:1.95fr 1fr}.p-home .tv button .wh{position:absolute;inset:0}.p-home .tv button .wh img:not(.bk){position:relative;object-fit:contain}.p-home .tv li:first-child .wh img:not(.bk){object-position:0 50%}
+.p-home .tv li:first-child span:not(.wh){left:auto;right:14px;bottom:50%;transform:translateY(50%);font-size:15px}
+/* two posters side by side: neither covers the other */
+.z.p-press .wall{display:flex;gap:4%;align-items:center;justify-content:center;height:auto;padding:14px 0}.z.p-press .wall img{position:static}.z.p-press .wall img:first-child{width:min(58%,330px)}.z.p-press .wall img:last-child{width:min(36%,206px)}
+@media(max-width:900px){.z.p-home .road .ph{aspect-ratio:1}.z.p-home .tv{grid-template-columns:1fr}}
+@media(min-width:600px) and (max-width:900px){.z.p-home .road ol{grid-template-columns:1fr 1fr;gap:30px 18px}.z.p-projects .posters ul{grid-template-columns:1fr 1fr}.z.p-projects .near .w{grid-template-columns:1fr 1fr}.p-projects .near h2{grid-column:1/-1}}
+.z .sleeve .wh{aspect-ratio:1;border-radius:2px;box-shadow:0 14px 30px #0009;transition:transform .45s cubic-bezier(.2,.85,.25,1)}.z .sleeve .wh img{transition:none}.z .crate a:hover .sleeve .wh{transform:translateX(-5%)}.z .crate a:hover .sleeve .wh img:not(.bk){transform:none}
+/* the artists at the top of Community: the row is as tall as lets all seven fit across */
+@media(min-width:600px){.p-community .hd .group{height:min(26.5vw,max(290px,calc(100svh - 254px)));justify-content:center;margin:14px 0 0;padding:0;overflow:visible}.p-community .hd .group a{margin:0 -2.6vw}}
+/* the board: each picture whole in its card, the number and the name in the soft space above and below it */
+.p-home .top5 li img:not(.bk){object-fit:contain}.p-home .top5 li{isolation:isolate}.z.p-home .top5 li:not(.on) img.bk{filter:blur(16px) brightness(.4) saturate(1.1)}
+/* the lost page: never taller than the screen */
+.p-lost .top img{max-height:calc(100svh - 84px);width:auto!important}
+/* the slanted line-up is cropped on purpose, but the first and last face must not fall off the screen */
+@media(min-width:901px){.z.p-home .line{margin:0 -26px}.z.p-home .sl:is(:first-child,:last-child):not(.on){flex-grow:1.35}.z.p-home .sl:first-child:not(.on) .un{left:26px}.z.p-home .sl:last-child:not(.on) .un{right:26px}}
+@media(min-width:600px) and (max-width:900px){.z.p-member .pic{width:min(100%,400px)}}

@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Nav } from '@/components/Nav'
-import { Section } from '@/components/Section'
-import { Container } from '@/components/Container'
-import { Footer } from '@/components/Footer'
+import { Btn, End, Shell } from '@/components/z/kit'
 import { MemberCard } from '@/components/MemberCard'
 import { ARTIST_CATEGORIES } from '@/lib/webflowMembers'
+import '@/components/z/people.css'
 
 // These paths existed on the Webflow site and are live today. They are rebuilt
 // here so inbound links keep resolving after the switch instead of 404ing.
@@ -50,41 +48,35 @@ export default async function ArtistCategoryPage({
   const { slug } = await params
   const category = ARTIST_CATEGORIES.find((c) => c.slug === slug)
   if (!category) notFound()
+  const n = category.members.length
 
   return (
-    <main className="min-h-screen">
-      <Nav />
-
-      <section className="py-16 sm:py-24" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-        <Container>
-          <Link
-            href="/community"
-            className="text-xs font-medium uppercase tracking-[0.18em] transition-opacity hover:opacity-70"
-            style={{ color: 'var(--zao-cream-dim)' }}
-          >
-            &larr; Community
-          </Link>
-          <div className="mt-8 space-y-6">
-            <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
-              {category.name}
-            </h1>
-            <p className="max-w-2xl text-lg leading-relaxed sm:text-xl" style={{ color: 'var(--zao-text)' }}>
-              {category.members.length}{' '}
-              {category.members.length === 1 ? 'member' : 'members'} of The ZAO.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <Section heading="Members">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
-          {category.members.map((member) => (
-            <MemberCard key={member.slug} member={member} />
-          ))}
+    <Shell
+      name="category"
+      head={
+        <div className="w top">
+          <h1>{category.name}</h1>
+          <p className="lead">{n} {n === 1 ? 'member' : 'members'} of The ZAO.</p>
+          <nav aria-label="Other roles">
+            {ARTIST_CATEGORIES.map((c) => (
+              <Link key={c.slug} href={`/artist-category/${c.slug}`} aria-current={c.slug === slug ? 'page' : undefined}>
+                {c.name} <span>{c.members.length}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
-      </Section>
-
-      <Footer />
-    </main>
+      }
+    >
+      <section className="light sec">
+        <div className="w">
+          <div className="tiles">
+            {category.members.map((member) => <MemberCard key={member.slug} member={member} />)}
+          </div>
+        </div>
+      </section>
+      <End title="See everyone.">
+        <Btn href="/community">The whole community</Btn>
+      </End>
+    </Shell>
   )
 }

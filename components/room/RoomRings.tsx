@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import Pic from '@/components/z/Pic'
 import { WEBFLOW_MEMBERS } from '@/lib/webflowMembers'
 import './room.css'
 
@@ -52,14 +52,14 @@ export function RoomRings() {
               }
             >
               <span className="zao-room-face">
-                <Image src={m.photo} alt={m.name} width={96} height={96} className="h-full w-full object-cover" />
+                <Pic src={m.photo} alt={m.name} width={96} height={96} sizes="96px" className="h-full w-full object-cover" />
               </span>
             </Link>
           ))}
         </div>
       ))}
       <div className="zao-room-core">
-        <Image src="/zao-logo-512.png" alt="The ZAO" fill sizes="160px" className="object-cover" priority />
+        <Pic src="/zao-logo-512.png" alt="The ZAO" fill sizes="160px" className="object-cover" priority />
       </div>
     </div>
   )

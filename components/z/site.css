@@ -1,0 +1,23 @@
+/* The shared look. Everything is scoped under .z, one instance per page. */
+.z{--ink:#0a0b10;--navy:#022449;--gold:#fec107;--paper:#f2ecdf;--dim:#a3a8b6;min-height:100vh;background:var(--ink);color:#fff;font:400 15px/1.6 var(--font-archivo),system-ui,sans-serif;overflow-x:clip}
+.z :is(h1,h2,h3,h4,p,ul,ol,figure){margin:0;padding:0}.z :is(ul,ol){list-style:none}.z :is(h1,h2,h3,h4){color:inherit}
+.z :is(img,video){display:block;max-width:100%}.z button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.z :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.z :is(h1,h2){font-weight:750;font-stretch:112%;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+.z h1{font-size:clamp(34px,4.3vw,56px);line-height:1.02}.z h2{font-size:clamp(27px,2.9vw,38px)}
+.z h3{font-size:19px;font-weight:700;font-stretch:108%;letter-spacing:-.012em;line-height:1.25}
+.z .w{max-width:1200px;margin:auto;padding-left:28px;padding-right:28px}.z .sec{padding:84px 0}
+.z .bs{display:flex;flex-wrap:wrap;gap:10px}
+.z .b{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;border-radius:99px;background:var(--gold);color:#14120a;font-weight:650;font-size:14.5px;line-height:1.2;transition:background .2s,color .2s}.z .b:hover{background:#fff}
+.z .b.o{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.z .b.o:hover{background:#fff;color:#111}
+.z p{text-wrap:pretty}
+.z .lead{font-size:16px;max-width:34em}.z .hd .lead{margin:18px 0 26px;opacity:.86}
+.z .u{text-decoration:underline;text-underline-offset:4px}.z .u:hover{text-decoration-thickness:2px}
+.z .light{background:var(--paper);color:#16151a}.z .light .b:not(.o){background:#16151a;color:#fff}.z .light .b:not(.o):hover{background:#b3240f}
+.z .end{background:var(--navy);color:#fff;padding:64px 0}.z .end .w{display:flex;justify-content:space-between;align-items:center;gap:30px}.z .end p{color:#c4d0e2;margin-top:10px;max-width:36em}.z .end .bs{flex:none}
+/* rows that fill with colour, used for long lists */
+.z .rows>li>a{display:grid;grid-template-columns:var(--cols,1fr 1.4fr);gap:20px;align-items:baseline;padding:14px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);transition:background .2s,padding .3s,color .2s}
+.z .rows>li>a:hover{background:var(--gold);color:#14120a;padding-left:16px}.z .rows b{font-size:18px;font-weight:700;font-stretch:106%;letter-spacing:-.012em;line-height:1.3}.z .rows span{opacity:.75}.z .rows>li>a:hover span{opacity:1}
+@media(max-width:900px){.z .sec{padding:60px 0}.z .w{padding-left:20px;padding-right:20px}.z .end .w{display:grid}.z .end .bs{flex:initial}.z .rows>li>a{grid-template-columns:var(--colsm,1fr);gap:2px 12px}}
+@media(prefers-reduced-motion:reduce){.z *{transition:none!important;animation:none!important}}
+.z .plogo{display:grid;place-items:center;width:60px;height:60px;border-radius:13px;object-fit:cover;background:#1b1e2b;color:#fec107;font-style:normal;font-weight:800;font-stretch:112%;font-size:28px;box-shadow:0 0 0 1px #ffffff1f;transition:transform .35s cubic-bezier(.2,.85,.25,1)}.z a:hover>.plogo{transform:scale(1.08) rotate(-3deg)}

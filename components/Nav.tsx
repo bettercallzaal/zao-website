@@ -1,41 +1,65 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import Pic from '@/components/z/Pic'
 import Link from 'next/link'
-import Image from 'next/image'
-import { Container } from './Container'
+import { usePathname } from 'next/navigation'
 import { NAV_LINKS } from '@/lib/constants'
-import { MobileMenu } from './MobileMenu'
+import '@/components/z/nav.css'
+
+// Six links sit in the bar; More (Menu on a phone) opens every page in NAV_LINKS.
+const BAR = [
+  { label: 'Artists', href: '/community' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Calendar', href: '/calendar' },
+  { label: 'Papers', href: '/papers' },
+  { label: 'Press', href: '/press' },
+  { label: 'About', href: '/about' },
+]
 
 export function Nav() {
+  const pathname = usePathname()
+  // Remember which page the menu was opened on, so it closes by itself when the page changes.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenOn(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const toggle = {
+    type: 'button' as const,
+    onClick: () => setOpenOn(open ? null : pathname),
+    'aria-expanded': open,
+    'aria-controls': 'all-pages',
+  }
+
   return (
-    <nav className="relative py-5" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-      <Container className="flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3" aria-label="The ZAO home">
-          <Image
-            src="/zao-logo.jpeg"
-            alt="The ZAO"
-            width={44}
-            height={44}
-            priority
-            className="rounded-lg"
-            style={{ boxShadow: '0 0 0 1px var(--zao-border)' }}
-          />
-          <span className="text-lg font-bold tracking-tight" style={{ color: 'var(--zao-cream)' }}>
-            The ZAO
-          </span>
+    <nav className="zn" aria-label="Main">
+      <Link href="/" className="logo" aria-label="The ZAO home">
+        <Pic src="/art/logo.webp" alt="" width={384} height={318} sizes="116px" priority />
+      </Link>
+      {BAR.map((l) => (
+        <Link key={l.href} href={l.href} className="l" aria-current={pathname === l.href ? 'page' : undefined}>
+          {l.label}
         </Link>
-        <div className="hidden gap-6 xl:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm transition-colors hover:text-[color:var(--zao-cream)]"
-              style={{ color: 'var(--zao-text)' }}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-        <MobileMenu />
-      </Container>
+      ))}
+      <button {...toggle} className="l">{open ? 'Close' : 'More'}</button>
+      <button {...toggle} className="m">{open ? 'Close' : 'Menu'}</button>
+      <span className="sp" />
+      <a href="https://luma.com/zao" target="_blank" rel="noopener noreferrer" className="go">Join the next room</a>
+      <div id="all-pages" className="all" hidden={!open}>
+        {NAV_LINKS.map((l) => (
+          <Link key={l.href} href={l.href} aria-current={pathname === l.href ? 'page' : undefined} onClick={() => setOpenOn(null)}>
+            {l.label}
+          </Link>
+        ))}
+      </div>
     </nav>
   )
 }

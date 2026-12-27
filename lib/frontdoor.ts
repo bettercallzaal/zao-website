@@ -8,6 +8,9 @@
 // The five Build cards ZABAL Gamez, ZAO OS, ZAOlingo, channelz and ZAO Video Editor moved to
 // zabal.thezao.com on 2026-11-29 (ORD-983, ORD-989); the one Build card left here points there.
 //
+// Zocial added 2026-12-26 (IMan). Address from the ZAODEVZ/zocial README, answered 200 that day.
+// DJ ZAO, SnapBack and Zoostr added 2026-12-27 (IMan), and The Fractal opens its own site; all answered 200.
+//
 // A signal that cannot be read is simply absent, never a guess: the door still opens.
 
 import { parseIcs, splitEventsByTime } from '@/lib/api/ics-parser'
@@ -28,13 +31,17 @@ export const DOORS: Door[] = [
   { name: 'WaveWarZ', what: 'Live-traded music battles. Artists earn on every trade.', href: 'https://wavewarz.com', domain: 'wavewarz.com', group: 'Music', pulse: 'wavewarz' },
   { name: 'COC Concertz', what: 'A recurring metaverse concert series.', href: 'https://cocconcertz.com', domain: 'cocconcertz.com', group: 'Music' },
   { name: 'ZAOstock', what: 'A free music festival in Ellsworth, Maine. Held October 3, 2026. Next: Fall 2027, place to be announced.', href: 'https://zaostock.com', domain: 'zaostock.com', group: 'Music' },
-  { name: 'The Fractal', what: 'Weekly rooms where members rank each other’s work and earn Respect.', href: 'https://luma.com/zao', domain: 'luma.com/zao', group: 'Gather', pulse: 'fractal' },
+  { name: 'The Fractal', what: 'Weekly rooms where members rank each other’s work and earn Respect.', href: 'https://fractal.thezao.com', domain: 'fractal.thezao.com', group: 'Gather', pulse: 'fractal' },
   { name: 'Zuke', what: 'Live audio rooms for the community.', href: 'https://zuke.thezao.com', domain: 'zuke.thezao.com', group: 'Gather' },
+  { name: 'Zocial', what: 'Short posts written on Base, signed from your own wallet.', href: 'https://zaodevz.github.io/zocial/', domain: 'zaodevz.github.io/zocial', group: 'Gather' },
   { name: 'FISHBOWLZ', what: 'Ended May 4, 2026.', href: 'https://fishbowlz.com', domain: 'fishbowlz.com', group: 'Gather' },
   { name: 'The ZAO Co-Works', what: 'The coworking side of The ZAO.', href: 'https://thezao.xyz', domain: 'thezao.xyz', group: 'Gather' },
   { name: 'zlank', what: 'Build Farcaster Snaps with no code.', href: 'https://zlank.vercel.app', domain: 'zlank.vercel.app', group: 'Build' },
   { name: 'ZABAL', what: "ZABAL Gamez Season 1 recap and Season 2 updates.", href: 'https://zabal.thezao.com', domain: 'zabal.thezao.com', group: 'Build' },
   { name: 'Sparkz', what: 'Sparkz is where The ZAO builds in public: every project has a home, and everyone who helps, person or agent, gets seen and credited.', href: 'https://trysparkz.com', domain: 'trysparkz.com', group: 'Build' },
+  { name: 'DJ ZAO', what: 'The DJ that only plays ZAO artists. Or mix it yourself on two decks.', href: 'https://dj.thezao.com', domain: 'dj.thezao.com', group: 'Music' },
+  { name: 'SnapBack', what: 'Put your logo on the hat and mint it on Base.', href: 'https://snapback.thezao.com', domain: 'snapback.thezao.com', group: 'Build' },
+  { name: 'Zoostr', what: 'Switch it on once and it likes Farcaster posts that mention The ZAO. Runs on Boostr.', href: 'https://trysparkz.com/c/zoostr', domain: 'trysparkz.com/c/zoostr', group: 'Build' },
   { name: 'The ZAO Newsletter', what: 'The daily build log, on Paragraph.', href: 'https://paragraph.com/@thezao', domain: 'paragraph.com/@thezao', group: 'Read', pulse: 'newsletter' },
   { name: 'BetterCallZaal', what: 'Zaal Panthaki, the founder, building in public.', href: 'https://bettercallzaal.com', domain: 'bettercallzaal.com', group: 'Read' },
 ]

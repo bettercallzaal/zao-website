@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import { Nav } from '@/components/Nav'
-import { Container } from '@/components/Container'
-import { Footer } from '@/components/Footer'
+import { Shell } from '@/components/z/kit'
 import { DropClient } from './DropClient'
+import '@/components/z/more.css'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/drop' },
@@ -16,24 +15,19 @@ export const dynamic = 'force-dynamic'
 
 export default function Drop() {
   return (
-    <main className="min-h-screen">
-      <Nav />
-      <section className="py-12 sm:py-16">
-        <Container>
-          <div className="mb-8">
-            <p className="text-xs font-medium uppercase tracking-[0.18em]" style={{ color: 'var(--zao-cream)' }}>
-              Brand Drop
-            </p>
-            <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Drop and organize brand assets</h1>
-            <p className="mt-3 max-w-2xl" style={{ color: 'var(--zao-cream-dim)' }}>
-              Upload from any device, add a caption or dictate one, record a voice memo, and sort
-              everything into folders. Files sync down for the build.
-            </p>
-          </div>
-          <DropClient />
-        </Container>
-      </section>
-      <Footer />
-    </main>
+    <Shell
+      name="upload"
+      head={
+        <div className="w top">
+          <h1>Drop and organize brand assets.</h1>
+          <p className="lead">
+            Upload from any device, add a caption or dictate one, record a voice memo and sort everything into folders. Files
+            sync down for the build.
+          </p>
+        </div>
+      }
+    >
+      <section className="sec"><div className="w"><DropClient /></div></section>
+    </Shell>
   )
 }

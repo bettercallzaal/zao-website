@@ -1,11 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Nav } from '@/components/Nav'
-import { Section } from '@/components/Section'
-import { Container } from '@/components/Container'
-import { Button } from '@/components/Button'
-import { Footer } from '@/components/Footer'
-import { NextFractal } from '@/components/NextFractal'
+import { A, Btn, End, Shell } from '@/components/z/kit'
+import { DateSheet, RoomTable } from '@/components/z/Interactive'
+import '@/components/z/more.css'
 
 // The ZAO Fractal: the weekly Respect Game, as a page on thezao.com.
 // Facts come from ZAODEVZ/ZAOfractal (CLAUDE.md, dao/src/lib/constants.ts).
@@ -49,99 +45,62 @@ const jsonLd = {
 
 export default function Fractal() {
   return (
-    <main className="min-h-screen">
-      <Nav />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <section className="py-16 sm:py-24" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-        <Container>
-          <div className="space-y-6 sm:space-y-8">
-            <p className="text-xs font-medium uppercase tracking-[0.18em]" style={{ color: 'var(--zao-cream)' }}>
-              The Fractal
-            </p>
-            <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
-              Mondays at 6pm Eastern. Show what you built.
-            </h1>
-            <p className="max-w-2xl text-lg leading-relaxed sm:text-xl" style={{ color: 'var(--zao-text)' }}>
-              The Fractal is the weekly Respect Game of The ZAO. Members meet in small rooms,
-              share what they worked on, and rank each other. Those rankings mint Respect on
-              Optimism, and Respect is the vote in how The ZAO is run.
-            </p>
-            <div className="max-w-md">
-              <NextFractal />
-            </div>
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <Button href="https://discord.thezao.com" variant="primary" external>
-                Join on Discord
-              </Button>
-              <Button href="https://luma.com/zao" variant="secondary" external>
-                See the next session
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <Section heading="How a session works">
-        <div className="max-w-2xl space-y-4">
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            Everyone who shows up is split into breakout rooms of up to six people. In each room,
-            every person gets a few minutes to share what they did for The ZAO and for their own
-            work since the last session. Then the room agrees on a ranking from first to sixth.
-          </p>
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            The rankings are submitted and minted onchain. Every rank earns Respect, so showing up
-            and sharing always counts. A room of fewer than six uses the top awards only.
-          </p>
-        </div>
-      </Section>
-
-      <Section heading="What each rank earns">
-        <div className="max-w-2xl space-y-4">
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-            {AWARDS.map((respect, i) => (
-              <div
-                key={respect}
-                className="rounded-lg p-4 text-center"
-                style={{ border: '1px solid var(--zao-border)' }}
-              >
-                <div className="text-xs uppercase tracking-[0.14em]" style={{ color: 'var(--zao-text)' }}>
-                  Rank {i + 1}
-                </div>
-                <div className="mt-1 text-2xl font-bold" style={{ color: 'var(--zao-cream)' }}>
-                  {respect}
-                </div>
+    <Shell
+      name="fractal"
+      head={
+        <>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+          <div className="w top">
+            <div>
+              <h1>Mondays at 6pm Eastern. Show what you built.</h1>
+              <p className="lead">
+                The Fractal is the weekly Respect Game of The ZAO. Members meet in small rooms, share what they worked on and
+                rank each other. Those rankings mint Respect on Optimism, and Respect is the vote in how The ZAO is run.
+              </p>
+              <div className="bs">
+                <Btn href="https://discord.thezao.com">Join on Discord</Btn>
+                <Btn href="https://luma.com/zao" line>See the next session</Btn>
               </div>
-            ))}
+            </div>
+            <RoomTable />
           </div>
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            The awards follow a doubled Fibonacci scale. Respect cannot be bought, sold or sent: it
-            is a record of contribution, held on Optimism, and it weighs your vote on proposals.
+        </>
+      }
+    >
+      <section className="light sec how">
+        <div className="w">
+          <h2>How a session works.</h2>
+          <ol>
+            <li><h3>Sit down</h3><p>Everyone who shows up is split into breakout rooms of up to six people.</p></li>
+            <li><h3>Share</h3><p>Each person gets a few minutes on what they did for The ZAO and for their own work since the last session.</p></li>
+            <li><h3>Rank</h3><p>The room agrees on a ranking from first to sixth.</p></li>
+            <li><h3>Mint</h3><p>The rankings are submitted and minted onchain. Every rank earns, so showing up and sharing always counts.</p></li>
+          </ol>
+          <p className="fine">
+            The awards, {AWARDS.join(', ')}, follow a doubled Fibonacci scale. A room of fewer than six uses the top awards
+            only. Respect cannot be bought, sold or sent: it is a record of contribution, held on Optimism, and it weighs your
+            vote on proposals.
           </p>
         </div>
-      </Section>
-
-      <Section heading="Go deeper">
-        <div className="max-w-2xl space-y-4">
-          <p style={{ color: 'var(--zao-cream-dim)' }}>
-            The Fractal has run every week since 2024. The full record lives at{' '}
-            <a href="https://fractal.thezao.com" className="underline" style={{ color: 'var(--zao-cream)' }}>
-              fractal.thezao.com
-            </a>
-            : the whitepaper, the research behind fractal democracy, and{' '}
-            <a href="https://fractal.thezao.com/runs" className="underline" style={{ color: 'var(--zao-cream)' }}>
-              every onchain run of the game
-            </a>
-            . Standings are on the{' '}
-            <Link href="/zao-leaderboard" className="underline" style={{ color: 'var(--zao-cream)' }}>
-              leaderboard
-            </Link>
-            .
-          </p>
+      </section>
+      <section className="deep sec">
+        <div className="w">
+          <DateSheet />
+          <div>
+            <h2>Every week since 2024.</h2>
+            <p>The full record is public. Read how it works, or check every run of the game yourself.</p>
+            <ul className="rows">
+              <li><A href="https://fractal.thezao.com"><b>fractal.thezao.com</b><span>The whitepaper and the research behind fractal democracy</span></A></li>
+              <li><A href="https://fractal.thezao.com/runs"><b>Every onchain run</b><span>Each game, as it was settled</span></A></li>
+              <li><A href="/zao-leaderboard"><b>Leaderboard</b><span>How standing adds up</span></A></li>
+            </ul>
+          </div>
         </div>
-      </Section>
-
-      <Footer />
-    </main>
+      </section>
+      <End title="Your seat is open.">
+        <Btn href="https://discord.thezao.com">Join on Discord</Btn>
+        <Btn href="/papers" line>Read the whitepaper</Btn>
+      </End>
+    </Shell>
   )
 }

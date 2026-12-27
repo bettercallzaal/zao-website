@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic, { Whole } from '@/components/z/Pic'
 import Link from 'next/link'
-import { Nav } from '@/components/Nav'
-import { Container } from '@/components/Container'
-import { Footer } from '@/components/Footer'
+import { Btn, End, Shell } from '@/components/z/kit'
+import { CUTS, cutSrc } from '@/lib/art'
 import { WEBFLOW_DROPS } from '@/lib/webflowDrops'
+import '@/components/z/music.css'
 
 // /music-releases is a URL the Webflow site answers today, so this is parity as
 // well as a new page. It replaces a redirect that sent this index to a single
@@ -25,65 +25,53 @@ export const metadata: Metadata = {
   },
 }
 
+const yearOf = (date: string) => date.slice(-4)
+const YEARS = [...new Set(WEBFLOW_DROPS.map((d) => yearOf(d.date)))]
+
 export default function MusicReleases() {
+  const cut = CUTS['jango-uu']
   return (
-    <main className="min-h-screen">
-      <Nav />
-
-      <section className="py-12 sm:py-20" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-        <Container>
-          <h1 className="text-4xl font-bold leading-tight sm:text-6xl">Releases</h1>
-          <p
-            className="mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
-            style={{ color: 'var(--zao-cream-dim)' }}
-          >
-            The release archive of{' '}
-            <Link href="/community/jango-uu" className="underline underline-offset-4">
-              Jango UU
-            </Link>
-            , carried over from the Webflow build of this site. {WEBFLOW_DROPS.length} releases,
-            2020 to 2024, in the original words.
-          </p>
-        </Container>
-      </section>
-
-      <section className="py-12 sm:py-16">
-        <Container>
-          <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {WEBFLOW_DROPS.map((d) => (
-              <li key={d.slug}>
-                <Link href={`/drops/${d.slug}`} className="group block">
-                  <div
-                    className="relative aspect-square w-full overflow-hidden rounded"
-                    style={{
-                      border: '1px solid var(--zao-border)',
-                      backgroundColor: 'var(--zao-panel)',
-                    }}
-                  >
-                    <Image
-                      src={d.cover}
-                      alt={d.title}
-                      fill
-                      sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 90vw"
-                      className="object-cover transition-transform group-hover:scale-105"
-                    />
-                  </div>
-                  <div
-                    className="mt-4 text-xs font-medium uppercase tracking-[0.18em]"
-                    style={{ color: 'var(--zao-cream-dim)' }}
-                  >
-                    {d.date}
-                    {d.category && ` · ${d.category}`}
-                  </div>
-                  <div className="mt-1 text-lg font-semibold">{d.title}</div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <Footer />
-    </main>
+    <Shell
+      name="releases"
+      head={
+        <div className="w top">
+          <div>
+            <h1>Jango UU, 2020 to 2024.</h1>
+            <p className="lead">
+              {WEBFLOW_DROPS.length} releases, in the original words. The archive was carried over from the earlier build
+              of this site.
+            </p>
+            <div className="bs"><Btn href="/community/jango-uu">Meet Jango UU</Btn></div>
+          </div>
+          <Pic src={cutSrc('jango-uu')} alt="Jango UU" width={cut.w} height={cut.h} sizes="420px" priority />
+        </div>
+      }
+    >
+      {YEARS.map((y) => (
+        <section className="crate" key={y}>
+          <div className="w">
+            <h2>{y}</h2>
+            <ul>
+              {WEBFLOW_DROPS.filter((d) => yearOf(d.date) === y).map((d) => (
+                <li key={d.slug}>
+                  <Link href={`/drops/${d.slug}`}>
+                    <span className="sleeve">
+                      <i aria-hidden="true" />
+                      <Whole square src={d.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" />
+                    </span>
+                    <b>{d.title}</b>
+                    <span>{d.date.replace(/, \d{4}$/, '')}{d.category && `, ${d.category}`}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+      <End title="More artists live here.">
+        <Btn href="/community">Meet the community</Btn>
+        <Btn href="https://wavewarz.com" line>Hear a WaveWarZ battle</Btn>
+      </End>
+    </Shell>
   )
 }

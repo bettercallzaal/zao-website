@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import type { CSSProperties } from 'react'
+import Pic, { Whole } from '@/components/z/Pic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Nav } from '@/components/Nav'
-import { Container } from '@/components/Container'
-import { Footer } from '@/components/Footer'
+import { Shell, ext } from '@/components/z/kit'
+import { CUTS, cutSrc, groundFor } from '@/lib/art'
 import { WEBFLOW_MEMBERS, categorySlug } from '@/lib/webflowMembers'
 import { WEBFLOW_DROPS, hasDrops } from '@/lib/webflowDrops'
 import { ORIGINS, activityFor } from '@/lib/communityActivity'
+import '@/components/z/people.css'
 
 // Only the public carried-over profiles render (drafts redirect, see next.config.ts); everything else 404s.
 export const dynamicParams = false
@@ -53,153 +54,96 @@ export async function generateMetadata({
   }
 }
 
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+
 export default async function CommunityProfile({
   params,
 }: {
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const m = WEBFLOW_MEMBERS.find((x) => x.slug === slug)
-  if (!m) notFound()
+  const i = WEBFLOW_MEMBERS.findIndex((x) => x.slug === slug)
+  if (i < 0) notFound()
+  const m = WEBFLOW_MEMBERS[i]
+  const next = [1, 2, 3, 4].map((n) => WEBFLOW_MEMBERS[(i + n) % WEBFLOW_MEMBERS.length])
+  const cut = CUTS[m.slug]
+  const { c, d } = groundFor(m.slug)
+  // Public: where the member came in, nothing more. Battle counts, last battle and shows played
+  // are the gated detail (Zaal, 13 Dec 2026: "the fractal tokens unlock the thezao.com community
+  // page detail"), served only by /api/gate.
+  const from = ORIGINS.filter((o) => activityFor(m.slug).origins.includes(o.key) && o.key !== 'friends')
+    .map((o) => o.title)
+    .join(', ')
+  const longest = Math.max(...m.name.split(/\s+/).map((x) => x.length))
 
   return (
-    <main className="min-h-screen">
-      <Nav />
-
-      <section className="py-12 sm:py-20" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-        <Container>
-          <Link
-            href="/community"
-            className="text-xs font-medium uppercase tracking-[0.18em] transition-opacity hover:opacity-70"
-            style={{ color: 'var(--zao-cream-dim)' }}
-          >
-            &larr; Community
-          </Link>
-
-          <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:gap-10">
-            <figure className="shrink-0">
-              <div
-                className="relative h-40 w-40 overflow-hidden rounded sm:h-52 sm:w-52"
-                style={{ border: '1px solid var(--zao-border)', backgroundColor: 'var(--zao-panel)' }}
-              >
-                <Image
-                  src={m.photo}
-                  alt={m.name}
-                  fill
-                  sizes="(min-width: 640px) 13rem, 10rem"
-                  className="object-cover"
-                  priority
-                />
+    <Shell
+      name="member"
+      head={
+        <div className="poster" style={{ '--c': c, '--d': d } as CSSProperties}>
+          <div className="w">
+            <div className="say">
+              <Link href="/community" className="u">All artists</Link>
+              <h1 style={{ '--n': Math.max(longest, 6) } as CSSProperties}>{m.name}</h1>
+              <p>
+                {m.category && <Link className="u" href={`/artist-category/${categorySlug(m.category)}`}>{m.category}</Link>}
+                {from && <span>Came in through {from}</span>}
+              </p>
+              <div className="bs">
+                {m.website && <a className="b" href={m.website} {...ext}>{bare(m.website)}</a>}
+                {hasDrops(m.slug) && <Link className="b o" href="/music-releases">{WEBFLOW_DROPS.length} releases</Link>}
               </div>
+            </div>
+            <figure className={cut ? 'cut' : 'pic'}>
+              {cut ? (
+                <Pic src={cutSrc(m.slug)} alt={m.name} width={cut.w} height={cut.h} sizes="(min-width: 901px) 520px, 90vw" priority />
+              ) : (
+                <Pic src={m.photo} alt={m.name} width={480} height={480} sizes="(min-width: 901px) 400px, 90vw" priority />
+              )}
               {m.photoCredit && (
-                <figcaption className="mt-2 text-xs" style={{ color: 'var(--zao-cream-faint)' }}>
-                  Photo: {m.photoCredit.by} (
-                  <a
-                    href={m.photoCredit.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2"
-                  >
-                    {m.photoCredit.source}
-                  </a>
-                  )
+                <figcaption>
+                  Photo: {m.photoCredit.by} (<a className="u" href={m.photoCredit.url} {...ext}>{m.photoCredit.source}</a>)
                 </figcaption>
               )}
             </figure>
-
-            <div className="space-y-4">
-              {m.category && (
-                <Link
-                  href={`/artist-category/${categorySlug(m.category)}`}
-                  className="inline-block text-xs font-medium uppercase tracking-[0.18em] transition-opacity hover:opacity-70"
-                  style={{ color: 'var(--zao-cream)' }}
-                >
-                  {m.category}
-                </Link>
-              )}
-              <h1 className="text-4xl font-bold leading-tight sm:text-6xl">{m.name}</h1>
-              {(() => {
-                // Public: where the member came in, nothing more. Battle counts, last battle and
-                // shows played are the gated detail (Zaal, 13 Dec 2026: "the fractal tokens
-                // unlock the thezao.com community page detail"), served only by /api/gate.
-                const from = ORIGINS.filter((o) => activityFor(m.slug).origins.includes(o.key) && o.key !== 'friends')
-                  .map((o) => o.title)
-                  .join(', ')
-                if (!from) return null
-                return (
-                  <p className="text-sm" style={{ color: 'var(--zao-cream-dim)' }}>
-                    Came in through {from}
-                  </p>
-                )
-              })()}
-              {hasDrops(m.slug) && (
-                <Link
-                  href="/music-releases"
-                  className="inline-block text-sm underline underline-offset-4 transition-opacity hover:opacity-70"
-                  style={{ color: 'var(--zao-cream-dim)' }}
-                >
-                  {WEBFLOW_DROPS.length} releases
-                </Link>
-              )}
-              {m.website && (
-                <a
-                  href={m.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block text-sm underline underline-offset-4 transition-opacity hover:opacity-70"
-                  style={{ color: 'var(--zao-cream-dim)' }}
-                >
-                  {m.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-                </a>
-              )}
-            </div>
           </div>
-        </Container>
+        </div>
+      }
+    >
+      {(m.bio.length > 0 || m.socials.length > 0) && (
+        <section className="light sec bio">
+          <div className="w">
+            <div className="txt">
+              {m.bio.map((paragraph, k) => <p key={k}>{paragraph}</p>)}
+            </div>
+            {m.socials.length > 0 && (
+              <div className="soc">
+                <h2>Listen and follow</h2>
+                <ul className="rows">
+                  {m.socials.map((s) => (
+                    <li key={s.url}><a href={s.url} {...ext}><b>{s.label}</b></a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+      <section className="next sec">
+        <div className="w">
+          <h2>Meet someone else.</h2>
+          <ul>
+            {next.map((x) => (
+              <li key={x.slug}>
+                <Link href={`/community/${x.slug}`}>
+                  <Whole square src={x.photo} alt="" width={480} height={480} sizes="(min-width: 901px) 270px, 45vw" />
+                  <b>{x.name}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
-
-      {m.bio.length > 0 && (
-        <section className="py-12 sm:py-16">
-          <Container>
-            <div className="max-w-2xl space-y-5">
-              {m.bio.map((paragraph, i) => (
-                <p key={i} className="text-base leading-relaxed sm:text-lg" style={{ color: 'var(--zao-cream-dim)' }}>
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      {m.socials.length > 0 && (
-        <section className="pb-16 sm:pb-24">
-          <Container>
-            <h2 className="mb-6 text-sm font-medium uppercase tracking-[0.18em]" style={{ color: 'var(--zao-cream)' }}>
-              Listen &amp; follow
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {m.socials.map((s) => (
-                <a
-                  key={s.url}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded px-4 py-2 text-sm transition-all hover:scale-105"
-                  style={{
-                    border: '1px solid var(--zao-border)',
-                    backgroundColor: 'var(--zao-panel)',
-                    color: 'var(--zao-cream)',
-                  }}
-                >
-                  {s.label}
-                </a>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <Footer />
-    </main>
+    </Shell>
   )
 }

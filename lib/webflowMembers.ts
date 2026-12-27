@@ -11,7 +11,8 @@
 // survive the Webflow plan lapsing.
 //
 // Added after the carry-over, not from Webflow:
-//   iman-afrikah (2026-10-23): bio is his X bio, photo is his X profile picture.
+//   iman-afrikah, n3m3sis (was nemesisladyryn) and 7roo7h (2026-12-26, IMan): bio, photo and
+//   links are from their own songchainn.com pages.
 //   the-crown-vics, open-x, grass-rug, michael-anderson, lyonsden (2026-11-16): the
 //   ZAOstock 2026 acts not yet listed. Bio and links are their own words from the
 //   zaostock.com lineup (lineup-fallback.ts, read 2026-09-23); photos from zaostock.com/artists.
@@ -46,6 +47,8 @@
 //   facebook.com/profile.php?id=100086760753082   timi-wale-lomo
 //   Facebook returns 400 to this client for every URL tried, including
 //   facebook.com/zuck, so it cannot be checked from here. Do not treat as broken.
+
+import { arrange } from './memberOrder'
 
 export type WebflowMember = {
   slug: string
@@ -180,11 +183,11 @@ const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
     website: null,
     photo: '/members/dcoop.png',
     bio: [
-      'DCoop isn’t just an artist; he’s a man of the people—never above, always equal—and strives to embody that in all that he does. Blending hip hop with an eclectic range of genres including, but not limited to; reggae, rock, punk, tribal, country, and R&B, DCoop creates an experimental sound unlike anything you’ve heard before. Infused with spiritual frequencies (ranging from 432 Hz to over 900 Hz), his music transcends the traditional, serving as a vehicle for conscious healing and a catalyst for transformation.',
-      'But DCoop’s artistry doesn’t stop at music. As the founder of The Village Entertainment Collective (The VEC), an independent label and artist collective, he has set out on a mission to educate, elevate, and empower independent artists. Through The VEC, DCoop collaborates with creators and projects that share his vision, cultivating a community driven by culture over currency. The collective is more than a label—it’s a continuously developing ecosystem and brand that pivots regularly with the turns of the tides. Together, these ventures fuel The VEC’s mission while channeling revenue into progressive philanthropic support systems, ensuring the work inspires both art and action.',
-      'DCoop’s creative journey began early. At just five years old, he picked up the pen to write poetry that struck a chord beyond his years. By 12, he was strumming a guitar, and by 15, he was mastering the saxophone, sparking his passion for music and igniting his path into hip hop and punk rock. From the start, he embraced art over expectation, blending passion with purpose—and a fearless attitude that defies convention.',
-      'A true student of life, DCoop’s creativity knows no bounds. Beyond the studio, he explores yoga, fire spinning, meditation, tai chi, surfing, boxing, and even cliff diving—pushing his limits in every direction to live boldly and inspire others to do the same. His artistry is a reflection of his life: dynamic, fearless, and deeply rooted in the belief that music and movement have the power to reshape the world.',
-      'If you’re ready for something raw, real, and revolutionary, tap in. DCoop is here to change the game—and invite you to be a part of the journey.',
+      'DCoop isn’t just an artist; he’s a man of the people, never above, always equal, and strives to embody that in all that he does. Blending hip hop with an eclectic range of genres including, but not limited to; reggae, rock, punk, tribal, country, and R&B, DCoop creates an experimental sound unlike anything you’ve heard before. Infused with spiritual frequencies (ranging from 432 Hz to over 900 Hz), his music transcends the traditional, serving as a vehicle for conscious healing and a catalyst for transformation.',
+      'But DCoop’s artistry doesn’t stop at music. As the founder of The Village Entertainment Collective (The VEC), an independent label and artist collective, he has set out on a mission to educate, elevate, and empower independent artists. Through The VEC, DCoop collaborates with creators and projects that share his vision, cultivating a community driven by culture over currency. The collective is more than a label: it’s a continuously developing ecosystem and brand that pivots regularly with the turns of the tides. Together, these ventures fuel The VEC’s mission while channeling revenue into progressive philanthropic support systems, ensuring the work inspires both art and action.',
+      'DCoop’s creative journey began early. At just five years old, he picked up the pen to write poetry that struck a chord beyond his years. By 12, he was strumming a guitar, and by 15, he was mastering the saxophone, sparking his passion for music and igniting his path into hip hop and punk rock. From the start, he embraced art over expectation, blending passion with purpose, and a fearless attitude that defies convention.',
+      'A true student of life, DCoop’s creativity knows no bounds. Beyond the studio, he explores yoga, fire spinning, meditation, tai chi, surfing, boxing, and even cliff diving, pushing his limits in every direction to live boldly and inspire others to do the same. His artistry is a reflection of his life: dynamic, fearless, and deeply rooted in the belief that music and movement have the power to reshape the world.',
+      'If you’re ready for something raw, real, and revolutionary, tap in. DCoop is here to change the game, and invite you to be a part of the journey.',
     ],
     socials: [],
   },
@@ -654,17 +657,33 @@ const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
     socials: [{ label: 'Audius', url: 'https://audius.co/MetaVerseSlim' }, { label: 'X', url: 'https://x.com/MetaVerseSlim' }],
   },
   {
-    slug: 'nemesisladyryn',
-    name: 'Nemesis vs Ladyryn',
+    slug: 'n3m3sis',
+    name: 'N3M3SIS',
     category: 'Musician',
-    website: null,
-    photo: '/members/nemesisladyryn.jpg',
-    photoCredit: { by: 'Nemesis vs Ladyryn', source: 'Audius', url: 'https://audius.co/NemesisLadyRyn' },
+    website: 'https://www.songchainn.com/n3m3sis',
+    photo: '/members/n3m3sis-sc.jpg',
+    photoCredit: { by: 'N3M3SIS', source: 'SONGCHAINN', url: 'https://www.songchainn.com/n3m3sis' },
     bio: [
-      'Nemesis vs Ladyryn',
-      'From the heart of Africa, warrior armed with heavy artillery. Rapper, vocalist, survivor, storm. Using BPD/bipolar as fuel, she bares her soul in neo soul + katana-sharp bars. Melodies that haunt. Art as warfare.Enter the realm.',
+      'N3M3SIS is a Zambian singer-rapper weaving lofi haze with ethereal, raw vocals. Between whispered prayers and late-night truths, her sound lives where vulnerability meets defiance. From Lusaka to the world, music for souls who feel too much.',
     ],
-    socials: [{ label: 'Audius', url: 'https://audius.co/NemesisLadyRyn' }, { label: 'X', url: 'https://x.com/LadyrynNemesis' }],
+    socials: [
+      { label: 'SONGCHAINN', url: 'https://www.songchainn.com/n3m3sis' },
+      { label: 'Farcaster', url: 'https://farcaster.xyz/n3m' },
+      { label: 'Zora', url: 'https://zora.co/@n3m3siss' },
+    ],
+  },
+  {
+    slug: '7roo7h',
+    name: '7ROO7H',
+    category: 'Musician',
+    website: 'https://www.songchainn.com/7roo7h',
+    photo: '/members/7roo7h-sc.jpg',
+    photoCredit: { by: '7ROO7H', source: 'SONGCHAINN', url: 'https://www.songchainn.com/7roo7h' },
+    bio: [
+      'too wavy',
+      'From Zambia. The catalogue on SONGCHAINN runs from Vol1 to Vol5, with THE WIRECABLE the most played.',
+    ],
+    socials: [{ label: 'SONGCHAINN', url: 'https://www.songchainn.com/7roo7h' }],
   },
   {
     slug: 'nftwonderfull',
@@ -759,14 +778,16 @@ const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
     slug: 'iman-afrikah',
     name: 'IMan Afrikah',
     category: 'Musician',
-    website: 'https://www.songchainn.xyz',
-    photo: '/members/iman-afrikah.jpg',
-    photoCredit: { by: 'IMan Afrikah', source: 'X', url: 'https://x.com/Imanafrikah' },
+    website: 'https://www.songchainn.com/iman-afrikah',
+    photo: '/members/iman-afrikah-sc.jpg',
+    photoCredit: { by: 'IMan Afrikah', source: 'SONGCHAINN', url: 'https://www.songchainn.com/iman-afrikah' },
     bio: [
-      'Musician | Founder @SongChainn | Dev Lead @thezaodao | Co-Founder & Dev @WaveWarzAfrica',
-      'Based in Zambia.',
+      'I write it, produce it, mix it. Reggae, dancehall, trap. 100+ songs deep. I built SONGCHAINN so artists own their music. Music people need to hear.',
+      'Leads all of ZAO CreatorZ, the artists and builders of The ZAO. Founder of SONGCHAINN, co-founder and dev at WaveWarZ Africa. Based in Zambia.',
     ],
     socials: [
+      { label: 'SONGCHAINN', url: 'https://www.songchainn.com/iman-afrikah' },
+      { label: 'IMan Afrikah’s World', url: 'https://www.songchainn.com/world/iman-afrikah' },
       { label: 'X', url: 'https://x.com/Imanafrikah' },
       { label: 'Telegram', url: 'https://t.me/Imanafrikah' },
     ],
@@ -1070,7 +1091,7 @@ const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
     photo: '/members/songs-of-eden.png',
     bio: [
       'Swedish Multi-Platinum Music Producer & Pianist',
-      'Songs of Eden is a Swedish multi-platinum music producer and pianist whose work transcends genre, language, and borders. With a signature style rooted in emotional resonance and sonic serenity, he creates music that uplifts the spirit and frees the mind. His compositions are more than sound—they are an invitation to pause, breathe, and feel.',
+      'Songs of Eden is a Swedish multi-platinum music producer and pianist whose work transcends genre, language, and borders. With a signature style rooted in emotional resonance and sonic serenity, he creates music that uplifts the spirit and frees the mind. His compositions are more than sound: they are an invitation to pause, breathe, and feel.',
       'After years of charting globally as a songwriter for other artists, Songs of Eden chose to follow his own creative path. Now, under his own name, he blends heartfelt piano with ethereal production to deliver music designed for healing, joy, and well-being.',
       'Whether you\'re seeking peace, purpose, or simply a moment of beauty, Songs of Eden offers a soundtrack for the soul.',
     ],
@@ -1183,7 +1204,7 @@ const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
 // The public directory. Draft rows in the Webflow CMS export (attabotty,
 // maxwell-aden, smoke-wavy) are left out of every page, the sitemap and the
 // category lists until they are published.
-export const WEBFLOW_MEMBERS: WebflowMember[] = ALL_WEBFLOW_MEMBERS.filter((m) => !m.draft)
+export const WEBFLOW_MEMBERS: WebflowMember[] = arrange(ALL_WEBFLOW_MEMBERS.filter((m) => !m.draft))
 
 // Slugs whose /community/<slug> page Webflow served, but which are drafts here.
 export const DRAFT_MEMBER_SLUGS: string[] = ALL_WEBFLOW_MEMBERS.filter((m) => m.draft).map((m) => m.slug)

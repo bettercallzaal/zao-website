@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Pic, { Whole } from '@/components/z/Pic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Nav } from '@/components/Nav'
-import { Container } from '@/components/Container'
-import { Footer } from '@/components/Footer'
+import { Shell, ext } from '@/components/z/kit'
 import { WEBFLOW_DROPS, dropBySlug } from '@/lib/webflowDrops'
+import '@/components/z/music.css'
 
 // Only the 17 carried-over releases render; everything else 404s. This matters
 // more than usual here: before the port these paths were redirects, and a
@@ -49,107 +48,57 @@ export default async function DropPage({
   const { slug } = await params
   const d = dropBySlug(slug)
   if (!d) notFound()
+  const i = WEBFLOW_DROPS.indexOf(d)
+  const others = [1, 2, 3, 4].map((n) => WEBFLOW_DROPS[(i + n) % WEBFLOW_DROPS.length])
 
   return (
-    <main className="min-h-screen">
-      <Nav />
-
-      <section className="py-12 sm:py-20" style={{ borderBottom: '1px solid var(--zao-border)' }}>
-        <Container>
-          <Link
-            href="/music-releases"
-            className="text-xs font-medium uppercase tracking-[0.18em] transition-opacity hover:opacity-70"
-            style={{ color: 'var(--zao-cream-dim)' }}
-          >
-            &larr; Releases
-          </Link>
-
-          <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:gap-10">
-            <div
-              className="relative h-52 w-52 shrink-0 overflow-hidden rounded"
-              style={{ border: '1px solid var(--zao-border)', backgroundColor: 'var(--zao-panel)' }}
-            >
-              <Image
-                src={d.cover}
-                alt={d.title}
-                fill
-                sizes="13rem"
-                className="object-cover"
-                priority
-              />
+    <Shell
+      name="drop"
+      head={
+        <>
+          <Pic className="wash" src={d.cover} alt="" width={512} height={512} sizes="100vw" />
+          <div className="w top">
+            <div className="sleeve big">
+              <i aria-hidden="true" />
+              <Whole square src={d.cover} alt={`${d.title} cover`} width={512} height={512} sizes="(min-width: 901px) 380px, 70vw" priority />
             </div>
-
-            <div className="space-y-4">
-              <div
-                className="text-xs font-medium uppercase tracking-[0.18em]"
-                style={{ color: 'var(--zao-cream-dim)' }}
-              >
-                {d.date}
-                {d.category && ` · ${d.category}`}
-              </div>
-              <h1 className="text-4xl font-bold leading-tight sm:text-6xl">{d.title}</h1>
-              <Link
-                href="/community/jango-uu"
-                className="inline-block text-sm underline underline-offset-4 transition-opacity hover:opacity-70"
-                style={{ color: 'var(--zao-cream-dim)' }}
-              >
-                Jango UU
-              </Link>
+            <div>
+              <Link className="u" href="/music-releases">All releases</Link>
+              <h1>{d.title}</h1>
+              <p className="lead">
+                <Link className="u" href="/community/jango-uu">Jango UU</Link>, {d.date}{d.category && `, ${d.category}`}
+              </p>
+              {d.links.length > 0 && (
+                <div className="bs">
+                  {d.links.map((l, k) => <a key={l.url} className={k ? 'b o' : 'b'} href={l.url} {...ext}>{l.platform}</a>)}
+                </div>
+              )}
             </div>
           </div>
-        </Container>
-      </section>
-
+        </>
+      }
+    >
       {d.body.length > 0 && (
-        <section className="py-12 sm:py-16">
-          <Container>
-            <div className="max-w-2xl space-y-5">
-              {d.body.map((paragraph, i) => (
-                <p
-                  key={i}
-                  className="text-base leading-relaxed sm:text-lg"
-                  style={{ color: 'var(--zao-cream-dim)' }}
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </Container>
+        <section className="light sec words">
+          <div className="w">{d.body.map((paragraph, k) => <p key={k}>{paragraph}</p>)}</div>
         </section>
       )}
-
-      {d.links.length > 0 && (
-        <section className="pb-16 sm:pb-24">
-          <Container>
-            <h2
-              className="mb-6 text-sm font-medium uppercase tracking-[0.18em]"
-              style={{ color: 'var(--zao-cream)' }}
-            >
-              Listen
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {d.links.map((l) => (
-                <a
-                  key={l.url}
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded px-4 py-2 text-sm transition-all hover:scale-105"
-                  style={{
-                    border: '1px solid var(--zao-border)',
-                    backgroundColor: 'var(--zao-panel)',
-                    color: 'var(--zao-cream)',
-                  }}
-                >
-                  {l.platform}
-                </a>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <Footer />
-    </main>
+      <section className="crate">
+        <div className="w">
+          <h2>Next</h2>
+          <ul>
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/drops/${o.slug}`}>
+                  <span className="sleeve"><i aria-hidden="true" /><Whole square src={o.cover} alt="" width={512} height={512} sizes="(min-width: 901px) 220px, 44vw" /></span>
+                  <b>{o.title}</b>
+                  <span>{o.date}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </Shell>
   )
 }

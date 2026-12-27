@@ -1,12 +1,9 @@
 import type { Metadata } from 'next'
-import { Playfair_Display } from 'next/font/google'
-import { Nav } from '@/components/Nav'
-import { Footer } from '@/components/Footer'
+import { A, Btn, Shell } from '@/components/z/kit'
 import { getEditions } from '@/lib/paragraphFeed'
-import '@/components/paper/paper.css'
+import '@/components/z/more.css'
 
-// The blog, in The Paper look (concept D, PR 72). There is no post content on this site:
-// every edition below comes from the newsletter's public Paragraph feed and links out to
+// There is no post content on this site: every edition below comes from the newsletter's public Paragraph feed and links out to
 // Paragraph. If the feed is down the page says so instead of printing a guess.
 // This is a proposal: it waits on Zaal and on Brian (design lead).
 
@@ -25,73 +22,56 @@ export const metadata: Metadata = {
   },
 }
 
-const mast = Playfair_Display({ subsets: ['latin'], weight: ['700', '900'] })
-
 const fmt = (iso: string, o: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', ...o }).format(new Date(iso))
 
 export default async function BlogPage() {
   const editions = await getEditions()
   const latest = editions?.[0]
+  const earlier = editions?.slice(1, 25) ?? []
 
   return (
-    <div className="paper">
-      <Nav />
-
-      <header className="paper-wrap paper-mast">
-        <div className="paper-mast-top">
-          <span>The ZAO Newsletter</span>
-          <span>
-            <a href="https://paragraph.com/@thezao" target="_blank" rel="noopener noreferrer">
-              paragraph.com/@thezao
-            </a>
-          </span>
-        </div>
-        <h1 className={`${mast.className} paper-title`}>Blog</h1>
-        <p className="paper-motto">The daily build log, on Paragraph.</p>
-      </header>
-
-      <div className="paper-wrap paper-grid">
-        <article className="paper-lead">
-          <h2 className="paper-label">Latest edition</h2>
+    <Shell
+      name="blog"
+      head={
+        <div className="w top">
           {latest ? (
-            <a href={latest.link} target="_blank" rel="noopener noreferrer" className="paper-ed">
-              <span className={`${mast.className} paper-head`}>{latest.title}</span>
-              <span className="paper-when">{fmt(latest.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
-              <span className="paper-ed-excerpt">{latest.excerpt}</span>
-              <span className="paper-cta">Read the edition on Paragraph</span>
-            </a>
+            <A href={latest.link} className="latest">
+              <time dateTime={latest.date}>{fmt(latest.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</time>
+              <h1>{latest.title}</h1>
+              <p className="lead">{latest.excerpt}</p>
+              <span className="b">Read it on Paragraph</span>
+            </A>
           ) : (
-            <p className="paper-missing">
-              The newsletter feed did not come in just now. The editions are all on{' '}
-              <a href="https://paragraph.com/@thezao" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
-                Paragraph
-              </a>
-              .
-            </p>
+            <div className="latest">
+              <h1>The daily build log.</h1>
+              <p className="lead">The newsletter feed did not come in just now. The editions are all on Paragraph.</p>
+              <Btn href="https://paragraph.com/@thezao">Open Paragraph</Btn>
+            </div>
           )}
-        </article>
-
-        <aside className="paper-daily">
-          <h2 className="paper-label">Earlier editions</h2>
-          {editions && editions.length > 1 ? (
-            <ol className="paper-earlier">
-              {editions.slice(1, 25).map((e) => (
+        </div>
+      }
+    >
+      <section className="light sec">
+        <div className="w past">
+          <div>
+            <h2>The ZAO Newsletter</h2>
+            <p>The daily build log from The ZAO. Every edition is read on Paragraph.</p>
+            <Btn href="https://paragraph.com/@thezao">paragraph.com/@thezao</Btn>
+          </div>
+          {earlier.length > 0 ? (
+            <ol className="rows">
+              {earlier.map((e) => (
                 <li key={e.link}>
-                  <a href={e.link} target="_blank" rel="noopener noreferrer">
-                    <span className="paper-when">{fmt(e.date, { month: 'short', day: 'numeric' })}</span>
-                    {e.title}
-                  </a>
+                  <A href={e.link}><span>{fmt(e.date, { month: 'short', day: 'numeric' })}</span><b>{e.title}</b></A>
                 </li>
               ))}
             </ol>
           ) : (
-            <p className="paper-missing">No earlier editions to list.</p>
+            <p>No earlier editions to list.</p>
           )}
-        </aside>
-      </div>
-
-      <Footer />
-    </div>
+        </div>
+      </section>
+    </Shell>
   )
 }
