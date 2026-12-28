@@ -81,7 +81,7 @@ export default async function Calendar() {
             <iframe src={LUMA_EMBED} title="The ZAO events calendar" loading="lazy" allowFullScreen />
           )}
           <ul className="rows">
-            <li><A href="/fractal"><b>The Fractal</b><span>Every Monday at 6pm Eastern. Show what you built.</span></A></li>
+            <li><A href="/fractal"><b>The Fractal</b><span>Monday 6pm with Zaal, Tuesday 12pm with IMan Afrikah, Eastern time.</span></A></li>
             <li><A href="https://cocconcertz.com"><b>COC Concertz</b><span>The recurring metaverse concert series.</span></A></li>
             <li><A href="https://wavewarz.com"><b>WaveWarZ</b><span>Live-traded music battles.</span></A></li>
             <li><A href="https://zaostock.com"><b>ZAOstock</b><span>Next: Fall 2027, place to be announced.</span></A></li>
