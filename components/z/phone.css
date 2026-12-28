@@ -21,7 +21,7 @@ main.z.p-community .hd .group{height:min(54vw,260px);justify-content:center;padd
 main.z.p-community .hd .group a{margin:0 -3vw}main.z.p-community .hd .group a:nth-child(n+4){display:none}
 main.z.p-home .top5 strong{font-size:34px}
 /* the big numbers: date sheet, Fractal circle, leaderboard total, About years */
-main.z.z .sheet{width:min(100%,260px)}main.z.z .sheet>b{font-size:72px}
+main.z.z .sheet{width:min(100%,260px)}main.z.z .sheet>b{font-size:72px}main.z.z .sheet>b.two{font-size:44px}
 main.z.p-calendar .sheet{margin-bottom:-18px}
 main.z.z .room .mid b{font-size:42px}
 main.z.z .weeks .sum b{font-size:42px}

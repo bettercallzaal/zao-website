@@ -1,8 +1,13 @@
-// The next ZAO Fractal: every Monday at 6pm Eastern (America/New_York, so daylight saving
-// is handled). A session runs about 90 minutes, so until then it counts as "now".
+// The next ZAO Fractal. Two sessions a week (America/New_York, so daylight saving is
+// handled): Monday 6pm with Zaal, Tuesday 12pm with IMan Afrikah. The times are the ones on
+// luma.com/zao. A session runs about 90 minutes, so until then it counts as "now".
 
 const ZONE = 'America/New_York'
-export const FRACTAL_HOUR = 18
+export const SESSIONS = [
+  { weekday: 1, day: 'Monday', hour: 18, time: '6pm', host: 'Zaal' },
+  { weekday: 2, day: 'Tuesday', hour: 12, time: '12pm', host: 'IMan Afrikah' },
+] as const
+export type Session = (typeof SESSIONS)[number]
 export const SESSION_MINUTES = 90
 
 // Minutes the zone is ahead of UTC at this instant (New York: -300 in winter, -240 in summer).
@@ -24,19 +29,22 @@ function zoneDate(at: Date): { y: number; m: number; d: number; wd: number } {
   return { y: Number(get('year')), m: Number(get('month')) - 1, d: Number(get('day')), wd }
 }
 
-// 6pm New York on a given New York date, as a real instant.
-function sixPmOn(y: number, m: number, d: number): Date {
-  const guess = new Date(Date.UTC(y, m, d, FRACTAL_HOUR, 0))
+// An hour in New York on a given New York date, as a real instant.
+function hourOn(y: number, m: number, d: number, hour: number): Date {
+  const guess = new Date(Date.UTC(y, m, d, hour, 0))
   return new Date(guess.getTime() - zoneOffsetMinutes(guess) * 60_000)
 }
 
-/** The start of the next Fractal (or the one running now), and whether it is live. */
-export function nextFractal(now: Date = new Date()): { start: Date; live: boolean } {
+/** The next Fractal session (or the one running now), who hosts it, and whether it is live. */
+export function nextFractal(now: Date = new Date()): { start: Date; live: boolean; session: Session } {
   const { y, m, d, wd } = zoneDate(now)
-  const daysToMonday = (1 - wd + 7) % 7
-  let start = sixPmOn(y, m, d + daysToMonday)
-  if (now.getTime() >= start.getTime() + SESSION_MINUTES * 60_000) start = sixPmOn(y, m, d + daysToMonday + 7)
-  return { start, live: now.getTime() >= start.getTime() }
+  const [next] = SESSIONS.map((session) => {
+    const days = (session.weekday - wd + 7) % 7
+    let start = hourOn(y, m, d + days, session.hour)
+    if (now.getTime() >= start.getTime() + SESSION_MINUTES * 60_000) start = hourOn(y, m, d + days + 7, session.hour)
+    return { start, session }
+  }).sort((a, b) => a.start.getTime() - b.start.getTime())
+  return { ...next, live: now.getTime() >= next.start.getTime() }
 }
 
 // Meeting numbers, the same anchor fractal.thezao.com uses (site/src/lib/week.ts in

@@ -247,16 +247,16 @@ const RANKS = [
 ]
 
 function roomLine(now: Date): string {
-  const { start, live } = nextFractal(now)
-  if (live) return 'The room is open now, until about 7:30pm Eastern.'
+  const { start, live, session } = nextFractal(now)
+  if (live) return `The room is open now with ${session.host}, until about ${session.weekday === 1 ? '7:30pm' : '1:30pm'} Eastern.`
   const eastern = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' }).format(start)
   const local = new Intl.DateTimeFormat('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(start)
-  return `Next room: ${eastern}, 6pm Eastern. That is ${local} where you are.`
+  return `Next room: ${eastern}, ${session.time} Eastern, with ${session.host}. That is ${local} where you are.`
 }
 
 export function RespectBar() {
   const [me, setMe] = useState<number | null>(null)
-  const [room, setRoom] = useState('Every Monday at 6pm Eastern.')
+  const [room, setRoom] = useState('Every Monday at 6pm Eastern with Zaal, and Tuesday at 12pm with IMan Afrikah.')
   useEffect(() => {
     const tick = () => setRoom(roomLine(new Date()))
     const first = setTimeout(tick, 0)

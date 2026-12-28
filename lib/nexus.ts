@@ -10,7 +10,7 @@ export const ONBOARDING: { want: string; blurb: string; steps: Step[] }[] = [
     blurb: 'Governance you earn, not buy. Here is exactly how to start.',
     steps: [
       { text: 'Join the /zao channel on Farcaster', href: 'https://farcaster.xyz/~/channel/zao', external: true },
-      { text: 'Show up to a Fractal Monday - the weekly Respect session', href: '/calendar', external: false },
+      { text: 'Show up to a Fractal, Monday or Tuesday: the weekly Respect sessions', href: '/calendar', external: false },
       { text: 'Share what you worked on; the circle ranks each other', href: '/zao-leaderboard', external: false },
       { text: 'Earn Respect - your standing, and your vote in how The ZAO runs', href: '/zao-leaderboard', external: false },
     ],

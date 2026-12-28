@@ -16,7 +16,7 @@ function relative(ms: number): string {
   return `In ${days} day${days === 1 ? '' : 's'}`
 }
 
-/** The next Monday as a tear-off calendar sheet, worked out in the visitor's browser. */
+/** The next Fractal session as a tear-off calendar sheet, worked out in the visitor's browser. */
 export function DateSheet() {
   const [now, setNow] = useState<Date | null>(null)
   useEffect(() => {
@@ -33,12 +33,12 @@ export function DateSheet() {
     return (
       <div className="sheet">
         <span>Every week</span>
-        <b>Mon</b>
-        <p><strong>6pm Eastern</strong>The Fractal, on Discord</p>
+        <b className="two">Mon Tue</b>
+        <p><strong>Two Fractals, on Discord</strong>Monday 6pm with Zaal<br />Tuesday 12pm with IMan Afrikah (Eastern)</p>
       </div>
     )
   }
-  const { start, live } = nextFractal(now)
+  const { start, live, session } = nextFractal(now)
   const justHeld = fractalNumberAt(now) < fractalNumber(start)
   const local = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(start)
   return (
@@ -46,7 +46,9 @@ export function DateSheet() {
       <span>{part(start, { month: 'long' })}</span>
       <b>{part(start, { day: 'numeric' })}</b>
       <p>
-        <strong>{live ? 'Live now. Join on Discord.' : 'Monday, 6pm Eastern'}</strong>
+        <strong>{live ? 'Live now. Join on Discord.' : `${session.day}, ${session.time} Eastern`}</strong>
+        With {session.host}
+        <br />
         {live ? `Fractal, meeting ${fractalNumber(start)}` : `Your time: ${local}`}
         <br />
         {!live && `${relative(start.getTime() - now.getTime())}. ${justHeld ? `Last held: meeting ${fractalNumberAt(now)}` : `Meeting ${fractalNumberAt(now)}`}`}
