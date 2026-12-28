@@ -52,7 +52,11 @@ export function Nav() {
       <button {...toggle} className="l">{open ? 'Close' : 'More'}</button>
       <button {...toggle} className="m">{open ? 'Close' : 'Menu'}</button>
       <span className="sp" />
-      <a href="https://luma.com/zao" target="_blank" rel="noopener noreferrer" className="go">Join the next room</a>
+      {pathname === '/fractal' ? (
+        <a href="https://discord.thezao.com" target="_blank" rel="noopener noreferrer" className="go">Join on Discord</a>
+      ) : (
+        <Link href="/fractal" className="go">Join the next room</Link>
+      )}
       <div id="all-pages" className="all" hidden={!open}>
         {NAV_LINKS.map((l) => (
           <Link key={l.href} href={l.href} aria-current={pathname === l.href ? 'page' : undefined} onClick={() => setOpenOn(null)}>

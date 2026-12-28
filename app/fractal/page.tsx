@@ -73,7 +73,7 @@ export default function Fractal() {
               </ul>
               <div className="bs">
                 <Btn href="https://discord.thezao.com">Join on Discord</Btn>
-                <Btn href="https://luma.com/zao" line>See the next session</Btn>
+                <Btn href="/zao-fractals.ics" line>Add to your calendar</Btn>
               </div>
             </div>
             <RoomTable />

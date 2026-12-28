@@ -128,7 +128,7 @@ export default async function Home() {
           </div>
           <h2>There is a seat for you.</h2>
           <div className="bs">
-            <Btn href="https://luma.com/zao">Join the next room</Btn>
+            <Btn href="/fractal">Join the next room</Btn>
             <Btn href="https://farcaster.xyz/~/channel/zao" line>Say hi on /zao</Btn>
           </div>
         </div>
