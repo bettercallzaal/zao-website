@@ -53,10 +53,11 @@ export default async function Calendar() {
           <div>
             <h1>What is happening.</h1>
             <p className="lead">
-              Shows, sessions and events across the community. Subscribe on Luma so the next one lands in your calendar.
+              Shows, sessions and events across the community. The two weekly Fractals are always on. Add them once and every session lands in your calendar.
             </p>
             <div className="bs">
-              <Btn href={LUMA_CALENDAR}>Open the full calendar</Btn>
+              <Btn href="/zao-fractals.ics">Add the Fractals to your calendar</Btn>
+              <Btn href={LUMA_CALENDAR} line>Every event on Luma</Btn>
               <Btn href="https://farcaster.xyz/~/channel/zao" line>Get updates on Farcaster</Btn>
             </div>
           </div>

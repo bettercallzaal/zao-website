@@ -12,6 +12,8 @@ export const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
 /** A link that knows whether it leaves the site. */
 export function A({ href, children, className, style }: { href: string; children: ReactNode; className?: string; style?: CSSProperties }) {
   if (/^https?:/.test(href)) return <a href={href} {...ext} className={className} style={style}>{children}</a>
+  // A calendar file is a download, not a page, so the router must not try to open it.
+  if (href.endsWith('.ics')) return <a href={href} download className={className} style={style}>{children}</a>
   return <Link href={href} className={className} style={style}>{children}</Link>
 }
 

@@ -98,7 +98,7 @@ export default function Papers() {
 
       <End title="See the vote being earned.">
         <Btn href="/zao-leaderboard">How Respect works</Btn>
-        <Btn href="https://luma.com/zao" line>Join the next room</Btn>
+        <Btn href="/fractal" line>Join the next room</Btn>
       </End>
     </Shell>
   )

@@ -62,7 +62,7 @@ export default function Nexus() {
           </ul>
         </div>
       </section>
-      <End title="Still not sure? Just come."><Btn href="https://luma.com/zao">Join the next room</Btn><Btn href="/links" line>Every link</Btn></End>
+      <End title="Still not sure? Just come."><Btn href="/fractal">Join the next room</Btn><Btn href="/links" line>Every link</Btn></End>
     </Shell>
   )
 }

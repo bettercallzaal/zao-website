@@ -105,7 +105,7 @@ export default function About() {
       </section>
 
       <End title="Come build with us." text="Artists, builders and creators are all welcome. The door is open.">
-        <Btn href="https://luma.com/zao">Join the next room</Btn>
+        <Btn href="/fractal">Join the next room</Btn>
         <Btn href="/press" line>Press, with proof</Btn>
       </End>
     </Shell>
