@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
-import { fractalNumber, fractalNumberAt, nextFractal } from '@/lib/nextFractal'
+import { easternTime, fractalNumber, fractalNumberAt, nextFractal } from '@/lib/nextFractal'
 import type { ONBOARDING } from '@/lib/nexus'
 
 const NY = 'America/New_York'
@@ -34,7 +34,7 @@ export function DateSheet() {
       <div className="sheet">
         <span>Every week</span>
         <b className="two">Mon Tue</b>
-        <p><strong>Two Fractals, on Discord</strong>Monday 6pm with Zaal<br />Tuesday 12pm with IMan Afrikah (Eastern)</p>
+        <p><strong>Two Fractals, on Discord</strong>Monday 6pm Eastern with Zaal<br />Tuesday 11am Eastern (6pm CAT) with IMan Afrikah</p>
       </div>
     )
   }
@@ -46,7 +46,7 @@ export function DateSheet() {
       <span>{part(start, { month: 'long' })}</span>
       <b>{part(start, { day: 'numeric' })}</b>
       <p>
-        <strong>{live ? 'Live now. Join on Discord.' : `${session.day}, ${session.time} Eastern`}</strong>
+        <strong>{live ? 'Live now. Join on Discord.' : `${session.day}, ${easternTime(start)} Eastern`}</strong>
         With {session.host}
         <br />
         {live ? `Fractal, meeting ${fractalNumber(start)}` : `Your time: ${local}`}

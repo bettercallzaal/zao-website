@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/fractal' },
   title: 'The Fractal - The ZAO',
   description:
-    'Every Monday at 6pm and Tuesday at 12pm Eastern, ZAO members meet in small rooms, share what they built, and rank each other. The rankings mint Respect on Optimism.',
+    'Every Monday at 6pm Eastern and Tuesday at 11am Eastern (6pm CAT), ZAO members meet in small rooms, share what they built, and rank each other. The rankings mint Respect on Optimism.',
   openGraph: {
     title: 'The Fractal - The ZAO',
-    description: 'The weekly Respect Game of The ZAO, Mondays at 6pm and Tuesdays at 12pm Eastern.',
+    description: 'The weekly Respect Game of The ZAO, Mondays at 6pm Eastern and Tuesdays at 11am Eastern (6pm CAT).',
     url: 'https://thezao.com/fractal',
     siteName: 'The ZAO',
     type: 'website',
@@ -44,8 +44,8 @@ const jsonLd = {
       '@type': 'Schedule',
       repeatFrequency: 'P1W',
       byDay: 'https://schema.org/Tuesday',
-      startTime: '12:00',
-      scheduleTimezone: 'America/New_York',
+      startTime: '18:00',
+      scheduleTimezone: 'Africa/Lusaka',
     },
   ],
   eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
@@ -69,7 +69,7 @@ export default function Fractal() {
               </p>
               <ul className="hosts">
                 <li><Pic src="/members/bettercallzaal-face.jpg" alt="" width={144} height={144} sizes="72px" eager /><p><b>Monday, 6pm Eastern</b><span>Hosted by Zaal</span></p></li>
-                <li><Pic src="/members/iman-afrikah-face.jpg" alt="" width={144} height={144} sizes="72px" eager /><p><b>Tuesday, 12pm Eastern</b><span>Hosted by IMan Afrikah</span></p></li>
+                <li><Pic src="/members/iman-afrikah-face.jpg" alt="" width={144} height={144} sizes="72px" eager /><p><b>Tuesday, 11am Eastern (6pm CAT)</b><span>Hosted by IMan Afrikah</span></p></li>
               </ul>
               <div className="bs">
                 <Btn href="https://discord.thezao.com">Join on Discord</Btn>

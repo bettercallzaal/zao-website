@@ -1,11 +1,12 @@
-// The next ZAO Fractal. Two sessions a week (America/New_York, so daylight saving is
-// handled): Monday 6pm with Zaal, Tuesday 12pm with IMan Afrikah. The times are the ones on
-// luma.com/zao. A session runs about 90 minutes, so until then it counts as "now".
+// The next ZAO Fractal. Two sessions a week: Monday 6pm in New York with Zaal, and Tuesday
+// 6pm in Lusaka (CAT) with IMan Afrikah. CAT has no daylight saving, so Tuesday is always
+// 16:00 UTC: 11am Eastern in winter, 12pm in summer. A session runs about 90 minutes, so
+// until then it counts as "now".
 
 const ZONE = 'America/New_York'
 export const SESSIONS = [
-  { weekday: 1, day: 'Monday', hour: 18, time: '6pm', host: 'Zaal' },
-  { weekday: 2, day: 'Tuesday', hour: 12, time: '12pm', host: 'IMan Afrikah' },
+  { weekday: 1, day: 'Monday', host: 'Zaal' },
+  { weekday: 2, day: 'Tuesday', host: 'IMan Afrikah' },
 ] as const
 export type Session = (typeof SESSIONS)[number]
 export const SESSION_MINUTES = 90
@@ -35,13 +36,23 @@ function hourOn(y: number, m: number, d: number, hour: number): Date {
   return new Date(guess.getTime() - zoneOffsetMinutes(guess) * 60_000)
 }
 
+function startOn(session: Session, y: number, m: number, d: number): Date {
+  return session.weekday === 1 ? hourOn(y, m, d, 18) : new Date(Date.UTC(y, m, d, 16, 0))
+}
+
+/** The time of day in New York, for example "6pm" or "12:30pm". */
+export function easternTime(at: Date): string {
+  return new Intl.DateTimeFormat('en-US', { timeZone: ZONE, hour: 'numeric', minute: '2-digit' })
+    .format(at).replace(':00', '').replace(/\s/g, '').toLowerCase()
+}
+
 /** The next Fractal session (or the one running now), who hosts it, and whether it is live. */
 export function nextFractal(now: Date = new Date()): { start: Date; live: boolean; session: Session } {
   const { y, m, d, wd } = zoneDate(now)
   const [next] = SESSIONS.map((session) => {
     const days = (session.weekday - wd + 7) % 7
-    let start = hourOn(y, m, d + days, session.hour)
-    if (now.getTime() >= start.getTime() + SESSION_MINUTES * 60_000) start = hourOn(y, m, d + days + 7, session.hour)
+    let start = startOn(session, y, m, d + days)
+    if (now.getTime() >= start.getTime() + SESSION_MINUTES * 60_000) start = startOn(session, y, m, d + days + 7)
     return { start, session }
   }).sort((a, b) => a.start.getTime() - b.start.getTime())
   return { ...next, live: now.getTime() >= next.start.getTime() }
