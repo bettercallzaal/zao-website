@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { CUTS, LINE, cutSrc } from '@/lib/art'
 import { LEADS } from '@/lib/memberOrder'
 import { useTurn } from '@/components/z/useTurn'
-import { nextFractal } from '@/lib/nextFractal'
+import { easternTime, nextFractal, SESSION_MINUTES } from '@/lib/nextFractal'
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -248,15 +248,15 @@ const RANKS = [
 
 function roomLine(now: Date): string {
   const { start, live, session } = nextFractal(now)
-  if (live) return `The room is open now with ${session.host}, until about ${session.weekday === 1 ? '7:30pm' : '1:30pm'} Eastern.`
+  if (live) return `The room is open now with ${session.host}, until about ${easternTime(new Date(start.getTime() + SESSION_MINUTES * 60_000))} Eastern.`
   const eastern = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' }).format(start)
   const local = new Intl.DateTimeFormat('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(start)
-  return `Next room: ${eastern}, ${session.time} Eastern, with ${session.host}. That is ${local} where you are.`
+  return `Next room: ${eastern}, ${easternTime(start)} Eastern, with ${session.host}. That is ${local} where you are.`
 }
 
 export function RespectBar() {
   const [me, setMe] = useState<number | null>(null)
-  const [room, setRoom] = useState('Every Monday at 6pm Eastern with Zaal, and Tuesday at 12pm with IMan Afrikah.')
+  const [room, setRoom] = useState('Every Monday at 6pm Eastern with Zaal, and Tuesday at 11am Eastern (6pm CAT) with IMan Afrikah.')
   useEffect(() => {
     const tick = () => setRoom(roomLine(new Date()))
     const first = setTimeout(tick, 0)
