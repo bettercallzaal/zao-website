@@ -69,8 +69,7 @@ export type WebflowMember = {
 const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
   {
     slug: 'attabotty',
-    draft: true,
-    name: 'Attabotty',
+    name: 'AttaBotty',
     category: 'Musician',
     website: 'https://www.attabotty.com/',
     photo: '/members/attabotty.png',
@@ -1201,8 +1200,8 @@ const ALL_WEBFLOW_MEMBERS: WebflowMember[] = [
   },
 ]
 
-// The public directory. Draft rows in the Webflow CMS export (attabotty,
-// maxwell-aden, smoke-wavy) are left out of every page, the sitemap and the
+// The public directory. Draft rows in the Webflow CMS export (maxwell-aden,
+// smoke-wavy) are left out of every page, the sitemap and the
 // category lists until they are published.
 export const WEBFLOW_MEMBERS: WebflowMember[] = arrange(ALL_WEBFLOW_MEMBERS.filter((m) => !m.draft))
 

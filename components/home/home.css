@@ -197,3 +197,5 @@
 .p-home .pic img{animation:face .6s cubic-bezier(.2,.85,.25,1)}@keyframes face{from{opacity:0;transform:scale(.94) rotate(-2deg)}}
 .p-home .fin{background-size:200% 100%;animation:glow 12s ease-in-out infinite alternate}@keyframes glow{to{background-position:100% 0}}.p-home .fin .crew img{transform-origin:50% 100%;animation:nod 5s ease-in-out infinite alternate}.p-home .fin .crew img:nth-child(2){animation-delay:-2.500s}.p-home .fin .crew img:nth-child(3){animation-delay:-3.700s}@keyframes nod{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg) translateY(-5px)}}
 @media(max-width:900px){.p-home .top5 li{height:210px}.p-home .top5 li:first-child{height:320px}.p-home .top5 li img,.p-home .top5 li:first-child img{height:100%}.p-home .top5 strong{font-size:44px}.p-home .top5 p b{font-size:18px}.p-home .wv{left:-20vw;width:400vw}}
+/* The first panel starts past the screen's left edge, so when it is open it needs more room and a nudge right. */
+@media(min-width:901px){.p-home .sl.on:first-child{flex-grow:6.4}.p-home .sl.on:first-child .un{left:34px}}

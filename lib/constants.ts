@@ -11,17 +11,6 @@ export const ZAO_COLORS = {
   creamAlt: '#d4cfaa',  // Cream with less brightness
 } as const
 
-export const NOTABLE_ARTISTS = [
-  'Attabotty',
-  'JANGOUU FOREVER',
-  'Songs of Eden',
-  'Hurric4n3Ike',
-  'Clejan',
-  'NessytheRilla',
-  'Jadyn Violet',
-  'Maxwell Aden',
-] as const
-
 export const NAV_LINKS = [
   { label: 'Nexus', href: '/nexus' },
   { label: 'Projects', href: '/projects' },

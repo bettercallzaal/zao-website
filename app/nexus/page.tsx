@@ -57,8 +57,10 @@ export default function Nexus() {
           <p>The people leading it, and living profiles of Fractal Respect earners, refreshed with their work.</p>
           <ul>
             <li><A href="/zaal"><b>Zaal Panthaki</b><span>Open-source builder. Founder of The ZAO.</span></A></li>
+            {/* AttaBotty, first in MEMBERS, comes straight after Zaal (Zaal, 2027-01-01). */}
+            {MEMBERS.slice(0, 1).map((m) => <li key={m.handle}><A href={`/${m.handle}`}><b>{m.name}</b><span>{m.role}</span></A></li>)}
             <li><A href="/community/iman-afrikah"><b>IMan Afrikah</b><span>Musician. Leads all of ZAO CreatorZ.</span></A></li>
-            {MEMBERS.map((m) => <li key={m.handle}><A href={`/${m.handle}`}><b>{m.name}</b><span>{m.role}</span></A></li>)}
+            {MEMBERS.slice(1).map((m) => <li key={m.handle}><A href={`/${m.handle}`}><b>{m.name}</b><span>{m.role}</span></A></li>)}
           </ul>
         </div>
       </section>

@@ -5,6 +5,7 @@
 export type Cut = { w: number; h: number; x: number }
 
 export const CUTS: Record<string, Cut> = {
+  attabotty: { w: 700, h: 900, x: 0.4 },
   nessytherilla: { w: 482, h: 962, x: 0.33 },
   'brook-x-koda': { w: 958, h: 928, x: 0.44 },
   clejan: { w: 684, h: 886, x: 0.34 },
@@ -24,6 +25,7 @@ export const cutSrc = (slug: string) => `/art/c-${slug}.webp`
 export type LineUp = { slug: string; name: string; place: string; line: string; c: string; d: string }
 
 export const LINE: LineUp[] = [
+  { slug: 'attabotty', name: 'AttaBotty', place: 'Jacksonville, Florida', line: 'Composer, multi-instrumentalist and audiovisual storyteller.', c: '#e06a1a', d: '#3d1604' },
   { slug: 'nessytherilla', name: 'NessytheRilla', place: 'Detroit', line: 'Has opened for Doja Cat, Chief Keef and Young Jeezy.', c: '#0f7d56', d: '#04251b' },
   { slug: 'clejan', name: 'Clejan', place: 'Atlanta', line: 'Trap violin. More than 10 million streams across 70 original songs.', c: '#e2533c', d: '#3a0d10' },
   { slug: 'brook-x-koda', name: 'Brook X Koda', place: 'Chicago to Miami', line: 'Twin sisters on pop, hip-hop, alternative and R&B.', c: '#e8a800', d: '#3f2500' },
@@ -42,5 +44,7 @@ export function groundFor(slug: string): { c: string; d: string } {
   if (own) return own
   let n = 0
   for (const ch of slug) n = (n * 31 + ch.charCodeAt(0)) % 997
-  return LINE[n % LINE.length]
+  // AttaBotty joined the line-up later. Skipping him here keeps everyone else's colour as it was.
+  const rest = LINE.slice(1)
+  return rest[n % rest.length]
 }
