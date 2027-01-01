@@ -15,7 +15,7 @@ export const MEMBERS: Member[] = [
   {
     handle: 'attabotty',
     fid: 504174,
-    name: 'Attabotty',
+    name: 'AttaBotty',
     role: 'Artist & Fractal contributor',
     note: 'Attabotty is part of the day-to-day heartbeat of The ZAO - a regular in the live sessions, quick to welcome new faces, and always down to show up. Catch him in the room when the community goes live.',
   },

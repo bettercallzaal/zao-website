@@ -10,9 +10,9 @@ import { easternTime, nextFractal, SESSION_MINUTES } from '@/lib/nextFractal'
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Ten artists, one open at a time. Moves by itself until someone points at it. */
+/** The artists, one open at a time, starting with the first in LINE. Moves by itself until someone points at it. */
 export function LineUp({ title }: { title: string }) {
-  const [cur, setCur] = useState(1)
+  const [cur, setCur] = useState(0)
   const held = useRef(false)
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export function LineUp({ title }: { title: string }) {
               onFocus={() => open(i)}
             >
               <span className="un">
-                <Pic src={cutSrc(a.slug)} alt="" width={cut.w} height={cut.h} sizes="(min-width: 901px) 420px, 260px" priority={i === 1} eager />
+                <Pic src={cutSrc(a.slug)} alt="" width={cut.w} height={cut.h} sizes="(min-width: 901px) 420px, 260px" priority={i === 0} eager />
               </span>
               <span className="tag">{a.name}</span>
             </Link>
