@@ -13,6 +13,13 @@ export type Member = {
 // member's real public Farcaster activity - first drafts, refined each quarter.
 export const MEMBERS: Member[] = [
   {
+    handle: 'attabotty',
+    fid: 504174,
+    name: 'Attabotty',
+    role: 'Artist & Fractal contributor',
+    note: 'Attabotty is part of the day-to-day heartbeat of The ZAO - a regular in the live sessions, quick to welcome new faces, and always down to show up. Catch him in the room when the community goes live.',
+  },
+  {
     handle: 'candytoybox',
     fid: 208976,
     name: 'Candy Toybox',
@@ -32,13 +39,6 @@ export const MEMBERS: Member[] = [
     name: 'Ohnahji',
     role: 'Livestreamer, educator & Fractal contributor',
     note: 'Ohnahji shows up every day. He runs Yappin with B, a morning livestream on Twitch and YouTube where he teaches, builds in public, and brings the community along. He frames The ZAO as Web3’s first HBCU - a home base for educating the hometeam on blockchain and AI - and he keeps that classroom open, live, and warm.',
-  },
-  {
-    handle: 'attabotty',
-    fid: 504174,
-    name: 'Attabotty',
-    role: 'Artist & Fractal contributor',
-    note: 'Attabotty is part of the day-to-day heartbeat of The ZAO - a regular in the live sessions, quick to welcome new faces, and always down to show up. Catch him in the room when the community goes live.',
   },
   {
     handle: 'danici',
