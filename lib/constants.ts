@@ -12,10 +12,10 @@ export const ZAO_COLORS = {
 } as const
 
 export const NOTABLE_ARTISTS = [
+  'Attabotty',
   'JANGOUU FOREVER',
   'Songs of Eden',
   'Hurric4n3Ike',
-  'Attabotty',
   'Clejan',
   'NessytheRilla',
   'Jadyn Violet',
